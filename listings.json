@@ -1,8 +1,37 @@
 [
   {
+    "listing": "/writing.html",
+    "items": [
+      "/posts/kelly-market-making/index.html",
+      "/posts/whisky-casks/index.html",
+      "/posts/prediction-markets/index.html"
+    ]
+  },
+  {
     "listing": "/index.html",
     "items": [
-      "/posts/kelly-market-making/index.html"
+      "/projects/whisky-desmoothing/index.html",
+      "/projects/eu-gas-balance/index.html",
+      "/projects/vol-smile-pricer/index.html",
+      "/projects/kelly-betting-simulator/index.html",
+      "/projects/golf-weather-revenue-model/index.html",
+      "/projects/golf-research-db/index.html",
+      "/projects/f16-flight-simulator/index.html",
+      "/posts/kelly-market-making/index.html",
+      "/posts/whisky-casks/index.html",
+      "/posts/prediction-markets/index.html"
+    ]
+  },
+  {
+    "listing": "/projects.html",
+    "items": [
+      "/projects/whisky-desmoothing/index.html",
+      "/projects/eu-gas-balance/index.html",
+      "/projects/vol-smile-pricer/index.html",
+      "/projects/kelly-betting-simulator/index.html",
+      "/projects/golf-weather-revenue-model/index.html",
+      "/projects/golf-research-db/index.html",
+      "/projects/f16-flight-simulator/index.html"
     ]
   }
 ]

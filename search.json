@@ -1,10 +1,199 @@
 [
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "writing.html",
+    "href": "writing.html",
+    "title": "Writing",
     "section": "",
-    "text": "I’m an Aeronautical Engineering student at the University of Glasgow (BEng Hons, 2028), interested in quantitative finance and markets. I write here about my projects — mostly statistics, simulation, and decision-making under uncertainty.\nCurrently: Kelly-criterion betting simulator exploring reinforcement learning\nGitHub · LinkedIn"
+    "text": "Kelly Betting, Adverse Selection, and a Market Maker That Learns\n\n\n\npython\n\nsimulation\n\nbetting\n\n\n\nMonte Carlo studies of bet sizing under estimated edges, market making against informed flow, and a Q-learning agent that recovers half the value of Bayesian quoting from four crude features.\n\n\n\n\n12 min\n\n\n\n\n\n\nTwo Prices for the Same Cask: Is Whisky’s Stability Real?\n\n\n\nalternative assets\n\ndesmoothing\n\nreal data\n\n\n\nWhisky casks are sold as a steady, low-risk investment. Setting a platform’s valuations against what investors actually paid for the same parcels tests how real that stability is.\n\n\n\n\n9 min\n\n\n\n\n\n\nPricing the Vote: How Prediction Markets Turn Uncertainty into Probability\n\n\n\nprediction markets\n\nmarket microstructure\n\ncopulas\n\n\n\nA market price looks like a probability, but it is not quite one. Taking apart the US Senate midterm markets on Kalshi to see what they really say.\n\n\n\n\n5 min\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Jackson Fraser",
+    "section": "",
+    "text": "I’m a penultimate-year aeronautical engineering student and an analyst on the Quant team at the University of Glasgow Finance Society. Before that I spent several seasons on the links at St Andrews and Kingsbarns, which is where most of my modelling ideas started: how weather moves demand, how tee times should be priced, and how to test either without fooling yourself."
+  },
+  {
+    "objectID": "index.html#selected-projects",
+    "href": "index.html#selected-projects",
+    "title": "Jackson Fraser",
+    "section": "Selected projects",
+    "text": "Selected projects\n\n\n\n\n\n\n\nTwo prices for the same cask\n\n\nWhisky cask valuations against 744,000 real traded prices: desmoothing, cost modelling and what the platform’s Sharpe ratio is really worth.\n\n\n\n\n\n\n\n\n\nEuropean gas balance\n\n\nSupply and demand balance for European gas from public storage, flow and LNG data, with a dashboard. Work in progress, winter 2026-27.\n\n\n\n\n\n\n\n\n\nVolatility smile pricer\n\n\nC++ Black-Scholes and binomial pricer with Greeks, a Python implied-vol smile on AAPL options, and a delta-hedging comparison under flat and smile vol.\n\n\n\n\n\nNo matching items\n\nAll projects"
+  },
+  {
+    "objectID": "index.html#recent-writing",
+    "href": "index.html#recent-writing",
+    "title": "Jackson Fraser",
+    "section": "Recent writing",
+    "text": "Recent writing\n\n\n\n\n\nKelly Betting, Adverse Selection, and a Market Maker That Learns\n\n\nMonte Carlo studies of bet sizing under estimated edges, market making against informed flow, and a Q-learning agent that recovers half the value of Bayesian quoting from four crude features.\n\n\n\n\n12 min\n\n\n\n\n\n\nTwo Prices for the Same Cask: Is Whisky’s Stability Real?\n\n\nWhisky casks are sold as a steady, low-risk investment. Setting a platform’s valuations against what investors actually paid for the same parcels tests how real that stability is.\n\n\n\n\n9 min\n\n\n\n\n\n\nPricing the Vote: How Prediction Markets Turn Uncertainty into Probability\n\n\nA market price looks like a probability, but it is not quite one. Taking apart the US Senate midterm markets on Kalshi to see what they really say.\n\n\n\n\n5 min\n\n\n\n\nNo matching items\n\nAll writing"
+  },
+  {
+    "objectID": "projects/f16-flight-simulator/index.html",
+    "href": "projects/f16-flight-simulator/index.html",
+    "title": "F-16 flight simulator",
+    "section": "",
+    "text": "Six-degree-of-freedom rigid-body model with aerodynamic coefficient tables adapted from AeroBenchVVPython (GPL-3.0). Trim and open-loop response are working; closed-loop control is next.\nCode on GitHub"
+  },
+  {
+    "objectID": "projects/whisky-desmoothing/index.html",
+    "href": "projects/whisky-desmoothing/index.html",
+    "title": "Two prices for the same cask",
+    "section": "",
+    "text": "Question. Is whisky’s low volatility a property of the asset, or of how it is valued?\nData. All 365 parcels on WhiskyInvestDirect, June 2015 to October 2026: daily platform valuations and actual traded prices, about 744,000 price points, plus all 331 bulk trade bids.\nMethod. Equal-weighted valuation and traded-price indices on the same parcels; Geltner desmoothing cross-checked with Lo’s Sharpe adjustment; a commission and storage cost model that reproduces the platform’s reported bulk-exit returns to a median of 0.07 percentage points.\nResult. From 2022, valuations imply a Sharpe ratio of 1.78; traded prices on the same parcels imply −0.62. Desmoothing lifts volatility from 7.2% to 12.6%.\nFull write-up"
+  },
+  {
+    "objectID": "projects/vol-smile-pricer/index.html",
+    "href": "projects/vol-smile-pricer/index.html",
+    "title": "Volatility smile pricer",
+    "section": "",
+    "text": "Question. Does fitting the smile change the hedge, or only the price?\nMethod. C++ pricing engine (Black-Scholes, binomial tree, analytical Greeks) tested against put-call parity and finite-difference Greeks with Catch2 and CI. A Python layer backs out implied vols from one AAPL expiry, fits the smile, and adds a shifted lognormal mixture for the risk-neutral density.\nResult. At daily rebalancing, the smile moves the selling price more than it moves the hedge.\nCode on GitHub"
+  },
+  {
+    "objectID": "projects/kelly-betting-simulator/index.html",
+    "href": "projects/kelly-betting-simulator/index.html",
+    "title": "Kelly betting and market making",
+    "section": "",
+    "text": "Question. How should you size bets when your edge is estimated rather than known, and how much of a Bayesian quoter’s value can a simple learning agent recover?\nMethod. Monte Carlo Kelly experiments; a dice-based market-making game with informed traders; a Bayesian quoter; a tabular Q-learning agent in a custom Gymnasium environment.\nResult. The Bayesian quoter stays profitable against 60% informed flow. The Q-learning agent recovers about half its value from four crude features.\nWrite-up · Code on GitHub"
+  },
+  {
+    "objectID": "posts/prediction-markets/index.html",
+    "href": "posts/prediction-markets/index.html",
+    "title": "Pricing the Vote: How Prediction Markets Turn Uncertainty into Probability",
+    "section": "",
+    "text": "Originally published in The UofG Finance Brief, 8 October 2026."
+  },
+  {
+    "objectID": "posts/prediction-markets/index.html#in-brief",
+    "href": "posts/prediction-markets/index.html#in-brief",
+    "title": "Pricing the Vote: How Prediction Markets Turn Uncertainty into Probability",
+    "section": "In brief",
+    "text": "In brief\n\nPrice is not probability. Buying both sides of the Senate control market costs $1.02 for a guaranteed $1. That extra 2¢ is the margin.\nThe two markets disagree. After removing the margin, the seat market gives Republicans a 33% chance of control. The control market says 36%.\nThere is no free lunch. Locking in that gap costs $1.05 per $1 guaranteed, so the gap stays.\nThe races move together. Treat them as independent and Republican control drops to 22%. The market’s 36% implies a correlation of about 0.35."
+  },
+  {
+    "objectID": "posts/prediction-markets/index.html#why-this-matters-now",
+    "href": "posts/prediction-markets/index.html#why-this-matters-now",
+    "title": "Pricing the Vote: How Prediction Markets Turn Uncertainty into Probability",
+    "section": "Why this matters now",
+    "text": "Why this matters now\nPrediction markets are going institutional. Kalshi and Polymarket have gained legal clearance and are seeing record volumes ahead of key political events, and Susquehanna (SIG) is now providing two-sided liquidity. Contracts trade between 0¢ and 100¢, pricing binary event risk in real time. Quants treat these prices as live information aggregators that often react faster than polls. They are also a clean case study in order books, bid-ask spreads and adverse selection."
+  },
+  {
+    "objectID": "posts/prediction-markets/index.html#is-62-really-62",
+    "href": "posts/prediction-markets/index.html#is-62-really-62",
+    "title": "Pricing the Vote: How Prediction Markets Turn Uncertainty into Probability",
+    "section": "Is 62¢ really 62%?",
+    "text": "Is 62¢ really 62%?\nA 62¢ contract is often read as a 62% chance. That is only approximately correct. A contract pays $1 if the event happens and $0 if it does not, which suggests the price should equal the probability. It does not.\nRight now on Kalshi, a Republican Senate control contract costs 37¢ and Democratic control costs 65¢. Buy both and you pay $1.02 for a guaranteed $1. The extra 2¢ shows that a price is not quite a probability."
+  },
+  {
+    "objectID": "posts/prediction-markets/index.html#the-hidden-margin",
+    "href": "posts/prediction-markets/index.html#the-hidden-margin",
+    "title": "Pricing the Vote: How Prediction Markets Turn Uncertainty into Probability",
+    "section": "The hidden margin",
+    "text": "The hidden margin\nOverround is the sum of all outcome prices minus $1. It is the margin you pay to trade. On the control market, it is 2%. On Kalshi’s seat-count market, which is split into 15 Republican seat buckets, it is 15%: buying every bucket costs $1.15, while selling all of them raises only 95¢.\nThe naive fix is to divide every price by 1.15, but that ignores where the margin sits. Shin’s (1993) model treats the margin as the market maker’s safety net against better-informed traders, so it removes proportionally more from the longshots. In the seat market, this lowers the probability of Republican control from a naive 34.8% to 33.0%."
+  },
+  {
+    "objectID": "posts/prediction-markets/index.html#what-the-seat-market-implies",
+    "href": "posts/prediction-markets/index.html#what-the-seat-market-implies",
+    "title": "Pricing the Vote: How Prediction Markets Turn Uncertainty into Probability",
+    "section": "What the seat market implies",
+    "text": "What the seat market implies\n\n\n\nAsk price (light green) against Shin-adjusted probability (dark green). Source: Kalshi public market data, 12:20, 7 Oct 2026.\n\n\nThe most likely single outcome is that Republicans hold 48 seats after the midterms, two short of control. Add up every Shin-adjusted bucket from 50 seats upward and Republicans are 33% to control, yet the control market prices 36%. Same Senate, a three-point gap. The textbook answer is to buy the cheap side, sell the dear side and pocket the difference. So we ran the numbers:\n\n\n\nCost of locking in the gap between the seat and control markets."
+  },
+  {
+    "objectID": "posts/prediction-markets/index.html#one-bet-not-35",
+    "href": "posts/prediction-markets/index.html#one-bet-not-35",
+    "title": "Pricing the Vote: How Prediction Markets Turn Uncertainty into Probability",
+    "section": "One bet, not 35",
+    "text": "One bet, not 35\n\n\n\nSource: Kalshi public market data, 12:20, 7 Oct 2026. One-factor Gaussian copula, 200,000 simulations.\n\n\nOnly 8 of the 35 Senate races are truly competitive: Alaska, Michigan, Texas, Ohio, Maine, Iowa, Kansas and Nebraska. Treat them as independent coin flips at their market odds and Republican control comes out at just 22%. The market says 36%.\nThe difference is correlation: a national swing would hit every race at once. To measure it, we used a one-factor Gaussian copula, the same family of model banks used to price CDOs before 2008. Each race is a common national swing plus local noise, and \\(\\rho\\) is the national share.\nMatching the control price gives \\(\\rho = 0.35\\). Matching the spread of the seat market gives 0.36. Two different markets, two different methods, the same answer."
+  },
+  {
+    "objectID": "posts/prediction-markets/index.html#what-the-market-believes",
+    "href": "posts/prediction-markets/index.html#what-the-market-believes",
+    "title": "Pricing the Vote: How Prediction Markets Turn Uncertainty into Probability",
+    "section": "What the market believes",
+    "text": "What the market believes\nCorrelation upends everything. If the races were independent, each side’s seat tally would swing by about 1.7 seats (one standard deviation). The market implies 3.2. The probability of Republicans holding 53 or more seats goes from a 0.5% long shot to roughly 1 in 10.\nThe takeaway for traders: correlated bets are really one bet. Five positions on five Senate markets are one position on the national mood, and should be sized that way.\nThe caveat: the model assumes a single national factor and Gaussian dependence. It explains how the market is priced, not what will necessarily happen."
+  },
+  {
+    "objectID": "posts/prediction-markets/index.html#key-terms",
+    "href": "posts/prediction-markets/index.html#key-terms",
+    "title": "Pricing the Vote: How Prediction Markets Turn Uncertainty into Probability",
+    "section": "Key terms",
+    "text": "Key terms\nImplied probability. The chance of an event suggested by a contract’s price, before adjusting for the margin.\nOverround. Total price of all outcomes minus $1. The built-in margin of a market.\nBid-ask spread. The gap between the best price to sell at and the best price to buy at. The cost of trading immediately.\nShin adjustment. A method for removing the margin that takes more from longshots, since the margin protects the market maker from informed traders.\nCorrelation (\\(\\rho\\)). How strongly outcomes move together. Here, the share of each race driven by the national swing.\nGaussian copula. A model that links separate outcomes through a shared factor, using normal-distribution dependence."
+  },
+  {
+    "objectID": "posts/prediction-markets/index.html#test-yourself",
+    "href": "posts/prediction-markets/index.html#test-yourself",
+    "title": "Pricing the Vote: How Prediction Markets Turn Uncertainty into Probability",
+    "section": "Test yourself",
+    "text": "Test yourself\n\nTwo Senate races are each priced at a 60% chance of a Republican win. What is the chance of winning both if they are independent, and if they are perfectly correlated?\nIndependent: 0.6 × 0.6 = 36%. Perfectly correlated: 60%, because winning one means winning both. The real answer lies between the two, which is exactly what the copula’s \\(\\rho\\) measures.\nA binary market prices “event happens” at 37¢ and “event does not happen” at 65¢. What is the overround, and what is a simple de-margined probability for the event?\nThe prices sum to $1.02, so the overround is 2%. Dividing by 1.02 gives 37 ÷ 1.02 ≈ 36.3%, consistent with the 36% control price used above."
+  },
+  {
+    "objectID": "posts/whisky-casks/index.html",
+    "href": "posts/whisky-casks/index.html",
+    "title": "Two Prices for the Same Cask: Is Whisky’s Stability Real?",
+    "section": "",
+    "text": "Originally published in The UofG Finance Brief, 22 October 2026."
+  },
+  {
+    "objectID": "posts/whisky-casks/index.html#the-pitch",
+    "href": "posts/whisky-casks/index.html#the-pitch",
+    "title": "Two Prices for the Same Cask: Is Whisky’s Stability Real?",
+    "section": "The pitch",
+    "text": "The pitch\nWhisky casks are marketed as a steady investment: high returns, low volatility and little link to the stock market. The wider whisky market has been less calm. The Knight Frank rare whisky index fell 9% in 2023, 9% in 2024, and another 10.9% in 2025, leaving it 19.3% below its summer 2022 peak. That index tracks rare bottles at auction rather than casks, so it cannot settle the question on its own. Answering it needs cask data.\nCask returns are usually quoted from valuations, not from prices anyone actually paid. That matters, because valuations are smoother than reality."
+  },
+  {
+    "objectID": "posts/whisky-casks/index.html#why-valuations-look-calmer-than-reality",
+    "href": "posts/whisky-casks/index.html#why-valuations-look-calmer-than-reality",
+    "title": "Two Prices for the Same Cask: Is Whisky’s Stability Real?",
+    "section": "Why valuations look calmer than reality",
+    "text": "Why valuations look calmer than reality\nThink of an online house-price estimate. It drifts smoothly from month to month, while actual sale prices jump around. A valuer with only a few trades to go on behaves the same way: they anchor to the last valuation and move only part of the way towards new information. Each reported return is therefore partly last period’s return, and the series looks calmer than the asset is.\nGeltner’s model (1993) writes this as:\n\\[\nr^{\\text{reported}}_t = (1-\\alpha)\\, r^{\\text{true}}_t + \\alpha\\, r^{\\text{reported}}_{t-1}\n\\]\nHere \\(\\alpha\\) is the weight the valuer puts on the previous figure. If true returns are unpredictable, measured volatility understates the truth by a factor of \\(\\sqrt{(1+\\alpha)/(1-\\alpha)}\\). At \\(\\alpha = 0.5\\), true volatility is about 1.7 times what you see.\nThe Sharpe ratio, return above the risk-free rate divided by volatility, is overstated by the same factor. Stale prices also respond late to the stock market, so a low measured correlation with equities can be partly an artefact. The same criticism has long been made of commercial property and private equity, where reported returns also come from appraisals. The question here is whether whisky’s stability belongs to the asset or to the way it is measured."
+  },
+  {
+    "objectID": "posts/whisky-casks/index.html#where-the-data-comes-from",
+    "href": "posts/whisky-casks/index.html#where-the-data-comes-from",
+    "title": "Two Prices for the Same Cask: Is Whisky’s Stability Real?",
+    "section": "Where the data comes from",
+    "text": "Where the data comes from\nAll data comes from WhiskyInvestDirect, an online platform where individuals buy and sell maturing Scotch held in bonded warehouses. For every parcel, it publishes two price series per litre of pure alcohol: its own daily valuation, and the average price users actually dealt at on each day there was a trade. We use all 365 parcels (292 single malt, 73 grain, across 69 distillery and cask combinations) from June 2015 to October 2026: about 744,000 price points.\nMost cask sellers publish only valuations, so this platform’s openness deserves credit: it is what makes the test possible. The best-known whisky indices track bottles at auction rather than casks. The data was collected in line with the site’s robots.txt and is not redistributed."
+  },
+  {
+    "objectID": "posts/whisky-casks/index.html#two-prices-one-set-of-parcels",
+    "href": "posts/whisky-casks/index.html#two-prices-one-set-of-parcels",
+    "title": "Two Prices for the Same Cask: Is Whisky’s Stability Real?",
+    "section": "Two prices, one set of parcels",
+    "text": "Two prices, one set of parcels\nEach line below is an equal-weighted index over the same parcels and months. A month’s traded price is the median deal that month, and months without a trade are left empty rather than filled in.\n\n\n\nPlatform valuations against traded prices, equal-weighted, January 2016 = 100. Shaded: 2024 onwards. Source: WhiskyInvestDirect.\n\n\n2016 to 2021: close agreement. The two lines are almost indistinguishable, with about three-quarters of parcel-months trading within 1% of the valuation. That does not prove the valuation was right. Two independent prices rarely line up that closely for years, so either the trades were priced off the valuation or the valuation off the trades. These years say little about what the whisky was worth, which is why the risk comparisons start in 2022.\n2022 and 2023: valuations lag on the way up. Only 17% of parcel-months traded within 1% of the valuation, and traded prices ran about 6% above it. Buyers were paying more than the platform said the whisky was worth.\n2024 onwards: the gap reverses. For the median parcel, traded prices fell about 27% a year while valuations rose about 4%. By 2026, only 2% of parcel-months traded within 1% of the valuation, and for the most extreme tenth of parcels the valuation was nearly three times the traded price. Valuations were marked down in only four months: August, September and December 2024, and September 2026.\nA gap that changes sign with the market cycle, valuations below trades in the boom and above them in the bust, is the signature of appraisal lag, not of a simple upward bias."
+  },
+  {
+    "objectID": "posts/whisky-casks/index.html#the-corrected-numbers",
+    "href": "posts/whisky-casks/index.html#the-corrected-numbers",
+    "title": "Two Prices for the Same Cask: Is Whisky’s Stability Real?",
+    "section": "The corrected numbers",
+    "text": "The corrected numbers\nThe table takes the period from January 2022, when the two series stop moving together, and applies the corrections one row at a time.\n\n\n\nRisk and return from January 2022, applying one correction per row.\n\n\nThe first row is the number an investor would be shown. The valuations are strongly autocorrelated (0.50), and desmoothing lifts volatility from 7.2% to 12.6%. A second, independent method, Lo’s adjustment to how monthly Sharpe ratios are annualised, gives 0.92 against Geltner’s 1.03, so both put the figure at about 1.0. Storage, at a fixed £0.227 per litre per year, then takes 4.7 points off the return. After both corrections, the valuations look much like the stock market.\nThe last row measures the same parcels by what they traded at. Desmoothing corrects the risk but leaves the return untouched, because Geltner’s method preserves the mean. Only a transaction price can correct the return, which is why the third and fifth rows still differ by almost 19 points a year.\nSame whisky, two answers. Valuations imply a Sharpe ratio of 1.78; traded prices imply −0.62. Only one of them is what you could actually sell for.\nHow much is noise? The gap between valuations and traded prices is several standard errors wide. The gap between corrected whisky and equities (0.67 against 0.59) is not, so the honest conclusion is that they are about the same. Correlation with equities is close to zero on both series, but with 57 months of data its standard error is about 0.13, so the claim that whisky diversifies a portfolio is neither shown nor refuted."
+  },
+  {
+    "objectID": "posts/whisky-casks/index.html#who-is-right",
+    "href": "posts/whisky-casks/index.html#who-is-right",
+    "title": "Two Prices for the Same Cask: Is Whisky’s Stability Real?",
+    "section": "Who is right?",
+    "text": "Who is right?\nThe platform argues that trades between individual investors in a weak market understate what the whisky is worth, and that distillers and blenders buying through bulk trade bids pay at or above valuation. We tested this by comparing each of the 331 bulk bids with the parcel’s valuation and the last user trade just before the bid closed.\nOn price, the platform is right. In 2022 and 2023, completed bids paid about 10% above valuation and about 5% above the last user trade. In 2026, they paid at valuation, about 1.9 times what users had recently sold the same parcels for.\n\n\n\nBulk trade bids closed per year, completed and failed. Bulk bids are the platform’s main route for selling stock to the industry. Source: WhiskyInvestDirect.\n\n\nThe catch is volume. Bulk bids fell from 290 in 2022 and 2023 to 19 across 2024 to 2026, just as user prices fell. The 2026 evidence is thinner than its seven bids suggest: five were one buyer taking five Borders parcels on a single day, 17 March 2026, at the valuation to the penny, roughly twice the recent user price. Valuations had risen smoothly beforehand, with no jump when the bid appeared, so the platform was not adjusting to the bid.\nBoth prices are real, and they answer different questions. The valuation is a price the trade will pay. The traded price is what you can get when you need to sell. In 2024 to 2026, almost nobody was offered the first."
+  },
+  {
+    "objectID": "posts/whisky-casks/index.html#costs-and-timing",
+    "href": "posts/whisky-casks/index.html#costs-and-timing",
+    "title": "Two Prices for the Same Cask: Is Whisky’s Stability Real?",
+    "section": "Costs and timing",
+    "text": "Costs and timing\nEvaporation is already in the price. Casks lose just under 2% of their spirit a year, and write-ups often list this as a hidden cost. Here whisky trades per litre of pure alcohol as originally filled, so buyers price the loss in. Every number in this report is already net of it, and deducting it again would double-count.\nFixed storage costs bite hardest when prices fall. The costs that matter are a 1.75% commission on each purchase and sale, and storage with insurance at £0.227 per litre per year. At a £7 valuation, that is about 3% a year. At the £1 a litre some parcels traded at in 2026, it is over 20%. As a check, our cost model reproduces the platform’s own reported net returns on its 301 completed bulk exits to within a median of 0.07 percentage points.\nThe table below buys every parcel at its first recorded trade and sells at a later trade, after commission and storage, for parcels held for at least a year.\n\n\n\nHolding-period returns after commission and storage, parcels held at least a year.\n\n\nFor 44 parcels, the storage bills came to more than the whisky sold for. Some of the +17.5% was earned before 2022, when trades still tracked valuations, but the outcome depended almost entirely on whether you sold before 2024, and the still-rising valuations gave holders no signal to do so. The platform’s reported 10% to 17% a year on completed bulk exits is real, but it counts only parcels that found a bulk buyer, almost all in 2022 and 2023. Our model also ignores the £3 monthly storage minimum, so for small investors the real figures would be worse."
+  },
+  {
+    "objectID": "posts/whisky-casks/index.html#the-takeaway",
+    "href": "posts/whisky-casks/index.html#the-takeaway",
+    "title": "Two Prices for the Same Cask: Is Whisky’s Stability Real?",
+    "section": "The takeaway",
+    "text": "The takeaway\nFor investors: a price nobody pays is not a price. Whisky’s stability was largely a property of how it was measured, not of the asset itself, and any rarely traded asset priced by valuation can look the same. Cliff Asness of AQR calls it “volatility laundering”. UK open-ended property funds suspended withdrawals after the 2016 Brexit vote and again in March 2020, leaving investors holding units at published values they could not sell at.\nThe caveat: these are equal-weighted indices from a single platform over 57 months, and the standard error on each Sharpe ratio is about 0.47. Geltner’s method assumes true returns are unpredictable. The results show that valuations overstated stability, not exactly how risky whisky really is."
+  },
+  {
+    "objectID": "posts/whisky-casks/index.html#key-terms",
+    "href": "posts/whisky-casks/index.html#key-terms",
+    "title": "Two Prices for the Same Cask: Is Whisky’s Stability Real?",
+    "section": "Key terms",
+    "text": "Key terms\nValuation. The price a platform or valuer says an asset is worth. It may differ from what anyone actually paid.\nTraded price. The price at which a deal actually happened. Here, the median deal in a month.\nAppraisal lag (smoothing). Valuations that move only part of the way towards new information, so reported returns look calmer than true returns.\nDesmoothing. A correction (here Geltner’s) that strips out the effect of smoothing to estimate true volatility.\nSharpe ratio. Return above the risk-free rate, per unit of volatility.\nAutocorrelation. How strongly one period’s return predicts the next. A high figure in reported returns is a warning sign of smoothing.\nBulk trade bid. A bid by a distiller or blender to buy stock from the platform’s users in volume.\nLitre of pure alcohol. The standard pricing unit for cask whisky: volume adjusted for alcohol strength."
   },
   {
     "objectID": "posts/kelly-market-making/index.html",
@@ -77,10 +266,38 @@
     "text": "References\n\nKelly, J. L. (1956). A New Interpretation of Information Rate. Bell System Technical Journal.\nThorp, E. O. (2006). The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market.\nMacLean, L., Thorp, E. O., & Ziemba, W. (2011). The Kelly Capital Growth Investment Criterion. World Scientific.\nGlosten, L., & Milgrom, P. (1985). Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders. Journal of Financial Economics.\nWatkins, C. (1989). Learning from Delayed Rewards. PhD thesis, Cambridge.\nSutton, R., & Barto, A. (2018). Reinforcement Learning: An Introduction (2nd ed.). MIT Press."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Jackson Fraser",
+    "objectID": "projects/golf-weather-revenue-model/index.html",
+    "href": "projects/golf-weather-revenue-model/index.html",
+    "title": "Weather and golf demand",
     "section": "",
-    "text": "Kelly Betting, Adverse Selection, and a Market Maker That Learns\n\n\nMonte Carlo studies of bet sizing under estimated edges, market making against informed flow, and a Q-learning agent that recovers half the value of Bayesian quoting from four crude features.\n\n\n\n\n12 min\n\n\n\n\nNo matching items"
+    "text": "Question. How much does weather actually move demand on a links course?\nMethod. OLS on daily rounds against real Open-Meteo weather, controlling for seasonality. The public version uses synthetic rounds data.\nResult. Wind has no independent effect once seasonality is controlled for, which contradicts a common operating assumption.\nCode on GitHub"
+  },
+  {
+    "objectID": "projects/golf-research-db/index.html",
+    "href": "projects/golf-research-db/index.html",
+    "title": "Point-in-time pricing database",
+    "section": "",
+    "text": "Question. How do you backtest a pricing rule using only what was known at the time?\nMethod. Bitemporal schema with SCD Type 2 price history and LATERAL-join point-in-time reconstruction. The data is synthetic, and forecast error and recovery rates are swept rather than fitted.\nCode on GitHub"
+  },
+  {
+    "objectID": "projects/eu-gas-balance/index.html",
+    "href": "projects/eu-gas-balance/index.html",
+    "title": "European gas balance",
+    "section": "",
+    "text": "Question. Given current storage, flows and LNG arrivals, where does European gas storage end the winter?\nStatus. In progress over winter 2026-27. Notes will be posted to Writing as it develops.\nCode on GitHub"
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Two prices for the same cask\n\n\n\nalternative assets\n\nreal data\n\ndesmoothing\n\n\n\nWhisky cask valuations against 744,000 real traded prices: desmoothing, cost modelling and what the platform’s Sharpe ratio is really worth.\n\n\n\n\n\n\n\n\n\nEuropean gas balance\n\n\n\ncommodities\n\nenergy\n\nPython\n\n\n\nSupply and demand balance for European gas from public storage, flow and LNG data, with a dashboard. Work in progress, winter 2026-27.\n\n\n\n\n\n\n\n\n\nVolatility smile pricer\n\n\n\noptions\n\nC++\n\nPython\n\n\n\nC++ Black-Scholes and binomial pricer with Greeks, a Python implied-vol smile on AAPL options, and a delta-hedging comparison under flat and smile vol.\n\n\n\n\n\n\n\n\n\nKelly betting and market making\n\n\n\nmarket making\n\nreinforcement learning\n\nMonte Carlo\n\n\n\nMonte Carlo studies of bet sizing under estimated edges, a market maker against informed flow, and a Q-learning quoter.\n\n\n\n\n\n\n\n\n\nWeather and golf demand\n\n\n\nregression\n\nstatsmodels\n\nStreamlit\n\n\n\nOLS model of rounds played against Open-Meteo weather, with a Streamlit dashboard.\n\n\n\n\n\n\n\n\n\nPoint-in-time pricing database\n\n\n\nPostgreSQL\n\nbacktesting\n\n\n\nBitemporal PostgreSQL schema for dynamic tee-time pricing, with a lookahead-free backtest.\n\n\n\n\n\n\n\n\n\nF-16 flight simulator\n\n\n\naerospace\n\nsimulation\n\n\n\nNonlinear six-degree-of-freedom flight dynamics model of the F-16 in Python.\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I’m an Aeronautical Engineering student at the University of Glasgow (BEng Hons, 2028), interested in quantitative finance and markets. I write here about my projects — mostly statistics, simulation, and decision-making under uncertainty.\nCurrently: Kelly-criterion betting simulator exploring reinforcement learning\nGitHub · LinkedIn"
   }
 ]
