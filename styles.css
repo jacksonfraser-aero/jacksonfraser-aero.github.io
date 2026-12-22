@@ -15,3 +15,8 @@ pre {
   font-size: 0.78em;
   overflow-x: auto;
 }
+.navbar { border-bottom: 1px solid #e5e7eb; }
+.quarto-title .subtitle { font-size: 1.15rem; color: #4b5563; margin-top: .4rem; }
+.quarto-grid-item { border-radius: 10px; transition: box-shadow .15s; }
+.quarto-grid-item:hover { box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+h2 { margin-top: 2.2rem; }

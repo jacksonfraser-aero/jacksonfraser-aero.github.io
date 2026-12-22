@@ -1,9 +1,35 @@
 ---
 title: "Jackson Fraser"
-listing:
-  contents: posts
-  sort: "date desc"
-  type: default
-  fields: [title, description, reading-time]
+subtitle: "Aeronautical engineering at the University of Glasgow. I build models of markets, pricing and noisy real-world data."
 page-layout: full
+toc: false
+listing:
+  - id: featured
+    contents: projects
+    type: grid
+    sort: "order"
+    max-items: 3
+    fields: [title, description]
+  - id: recent
+    contents: posts
+    type: default
+    sort: "date desc"
+    max-items: 3
+    fields: [title, description, reading-time]
 ---
+
+I'm a penultimate-year aeronautical engineering student and an analyst on the Quant team at the University of Glasgow Finance Society. Before that I spent several seasons on the links at St Andrews and Kingsbarns, which is where most of my modelling ideas started: how weather moves demand, how tee times should be priced, and how to test either without fooling yourself.
+
+## Selected projects
+
+::: {#featured}
+:::
+
+[All projects](projects.qmd)
+
+## Recent writing
+
+::: {#recent}
+:::
+
+[All writing](writing.qmd)

@@ -1,0 +1,16 @@
+---
+title: "Two prices for the same cask"
+description: "Whisky cask valuations against 744,000 real traded prices: desmoothing, cost modelling and what the platform's Sharpe ratio is really worth."
+order: 1
+categories: [alternative assets, real data, desmoothing]
+---
+
+**Question.** Is whisky's low volatility a property of the asset, or of how it is valued?
+
+**Data.** All 365 parcels on WhiskyInvestDirect, June 2015 to October 2026: daily platform valuations and actual traded prices, about 744,000 price points, plus all 331 bulk trade bids.
+
+**Method.** Equal-weighted valuation and traded-price indices on the same parcels; Geltner desmoothing cross-checked with Lo's Sharpe adjustment; a commission and storage cost model that reproduces the platform's reported bulk-exit returns to a median of 0.07 percentage points.
+
+**Result.** From 2022, valuations imply a Sharpe ratio of 1.78; traded prices on the same parcels imply −0.62. Desmoothing lifts volatility from 7.2% to 12.6%.
+
+[Full write-up](../../posts/whisky-casks/)

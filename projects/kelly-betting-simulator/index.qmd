@@ -1,0 +1,14 @@
+---
+title: "Kelly betting and market making"
+description: "Monte Carlo studies of bet sizing under estimated edges, a market maker against informed flow, and a Q-learning quoter."
+order: 4
+categories: [market making, reinforcement learning, Monte Carlo]
+---
+
+**Question.** How should you size bets when your edge is estimated rather than known, and how much of a Bayesian quoter's value can a simple learning agent recover?
+
+**Method.** Monte Carlo Kelly experiments; a dice-based market-making game with informed traders; a Bayesian quoter; a tabular Q-learning agent in a custom Gymnasium environment.
+
+**Result.** The Bayesian quoter stays profitable against 60% informed flow. The Q-learning agent recovers about half its value from four crude features.
+
+[Write-up](../../posts/kelly-market-making/) · [Code on GitHub](https://github.com/jacksonfraser-aero/kelly-betting-simulator)

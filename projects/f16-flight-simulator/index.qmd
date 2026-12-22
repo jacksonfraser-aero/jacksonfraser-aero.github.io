@@ -1,0 +1,10 @@
+---
+title: "F-16 flight simulator"
+description: "Nonlinear six-degree-of-freedom flight dynamics model of the F-16 in Python."
+order: 7
+categories: [aerospace, simulation]
+---
+
+Six-degree-of-freedom rigid-body model with aerodynamic coefficient tables adapted from AeroBenchVVPython (GPL-3.0). Trim and open-loop response are working; closed-loop control is next.
+
+[Code on GitHub](https://github.com/jacksonfraser-aero/f16-flight-simulator)

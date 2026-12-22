@@ -1,0 +1,110 @@
+---
+title: "Two Prices for the Same Cask: Is Whisky's Stability Real?"
+description: "Whisky casks are sold as a steady, low-risk investment. Setting a platform's valuations against what investors actually paid for the same parcels tests how real that stability is."
+date: 2026-10-22
+categories: [alternative assets, desmoothing, real data]
+---
+
+*Originally published in [The UofG Finance Brief](https://uofgfinancebrief.substack.com/p/two-prices-for-the-same-cask-is-whiskys), 22 October 2026.*
+
+## The pitch
+
+Whisky casks are marketed as a steady investment: high returns, low volatility and little link to the stock market. The wider whisky market has been less calm. The Knight Frank rare whisky index fell 9% in 2023, 9% in 2024, and another 10.9% in 2025, leaving it 19.3% below its summer 2022 peak. That index tracks rare bottles at auction rather than casks, so it cannot settle the question on its own. Answering it needs cask data.
+
+Cask returns are usually quoted from valuations, not from prices anyone actually paid. That matters, because valuations are smoother than reality.
+
+## Why valuations look calmer than reality
+
+Think of an online house-price estimate. It drifts smoothly from month to month, while actual sale prices jump around. A valuer with only a few trades to go on behaves the same way: they anchor to the last valuation and move only part of the way towards new information. Each reported return is therefore partly last period's return, and the series looks calmer than the asset is.
+
+Geltner's model (1993) writes this as:
+
+$$
+r^{\text{reported}}_t = (1-\alpha)\, r^{\text{true}}_t + \alpha\, r^{\text{reported}}_{t-1}
+$$
+
+Here $\alpha$ is the weight the valuer puts on the previous figure. If true returns are unpredictable, measured volatility understates the truth by a factor of $\sqrt{(1+\alpha)/(1-\alpha)}$. At $\alpha = 0.5$, true volatility is about 1.7 times what you see.
+
+The Sharpe ratio, return above the risk-free rate divided by volatility, is overstated by the same factor. Stale prices also respond late to the stock market, so a low measured correlation with equities can be partly an artefact. The same criticism has long been made of commercial property and private equity, where reported returns also come from appraisals. The question here is whether whisky's stability belongs to the asset or to the way it is measured.
+
+## Where the data comes from
+
+All data comes from WhiskyInvestDirect, an online platform where individuals buy and sell maturing Scotch held in bonded warehouses. For every parcel, it publishes two price series per litre of pure alcohol: its own daily valuation, and the average price users actually dealt at on each day there was a trade. We use all 365 parcels (292 single malt, 73 grain, across 69 distillery and cask combinations) from June 2015 to October 2026: about 744,000 price points.
+
+Most cask sellers publish only valuations, so this platform's openness deserves credit: it is what makes the test possible. The best-known whisky indices track bottles at auction rather than casks. The data was collected in line with the site's robots.txt and is not redistributed.
+
+## Two prices, one set of parcels
+
+Each line below is an equal-weighted index over the same parcels and months. A month's traded price is the median deal that month, and months without a trade are left empty rather than filled in.
+
+![Platform valuations against traded prices, equal-weighted, January 2016 = 100. Shaded: 2024 onwards. Source: WhiskyInvestDirect.](fig1-valuation-vs-traded.png)
+
+**2016 to 2021: close agreement.** The two lines are almost indistinguishable, with about three-quarters of parcel-months trading within 1% of the valuation. That does not prove the valuation was right. Two independent prices rarely line up that closely for years, so either the trades were priced off the valuation or the valuation off the trades. These years say little about what the whisky was worth, which is why the risk comparisons start in 2022.
+
+**2022 and 2023: valuations lag on the way up.** Only 17% of parcel-months traded within 1% of the valuation, and traded prices ran about 6% above it. Buyers were paying more than the platform said the whisky was worth.
+
+**2024 onwards: the gap reverses.** For the median parcel, traded prices fell about 27% a year while valuations rose about 4%. By 2026, only 2% of parcel-months traded within 1% of the valuation, and for the most extreme tenth of parcels the valuation was nearly three times the traded price. Valuations were marked down in only four months: August, September and December 2024, and September 2026.
+
+A gap that changes sign with the market cycle, valuations below trades in the boom and above them in the bust, is the signature of appraisal lag, not of a simple upward bias.
+
+## The corrected numbers
+
+The table takes the period from January 2022, when the two series stop moving together, and applies the corrections one row at a time.
+
+![Risk and return from January 2022, applying one correction per row.](table1-corrected-numbers.png)
+
+The first row is the number an investor would be shown. The valuations are strongly autocorrelated (0.50), and desmoothing lifts volatility from 7.2% to 12.6%. A second, independent method, Lo's adjustment to how monthly Sharpe ratios are annualised, gives 0.92 against Geltner's 1.03, so both put the figure at about 1.0. Storage, at a fixed £0.227 per litre per year, then takes 4.7 points off the return. After both corrections, the valuations look much like the stock market.
+
+The last row measures the same parcels by what they traded at. Desmoothing corrects the risk but leaves the return untouched, because Geltner's method preserves the mean. Only a transaction price can correct the return, which is why the third and fifth rows still differ by almost 19 points a year.
+
+**Same whisky, two answers.** Valuations imply a Sharpe ratio of 1.78; traded prices imply −0.62. Only one of them is what you could actually sell for.
+
+**How much is noise?** The gap between valuations and traded prices is several standard errors wide. The gap between corrected whisky and equities (0.67 against 0.59) is not, so the honest conclusion is that they are about the same. Correlation with equities is close to zero on both series, but with 57 months of data its standard error is about 0.13, so the claim that whisky diversifies a portfolio is neither shown nor refuted.
+
+## Who is right?
+
+The platform argues that trades between individual investors in a weak market understate what the whisky is worth, and that distillers and blenders buying through bulk trade bids pay at or above valuation. We tested this by comparing each of the 331 bulk bids with the parcel's valuation and the last user trade just before the bid closed.
+
+On price, the platform is right. In 2022 and 2023, completed bids paid about 10% above valuation and about 5% above the last user trade. In 2026, they paid at valuation, about 1.9 times what users had recently sold the same parcels for.
+
+![Bulk trade bids closed per year, completed and failed. Bulk bids are the platform's main route for selling stock to the industry. Source: WhiskyInvestDirect.](fig2-bulk-bids.png)
+
+The catch is volume. Bulk bids fell from 290 in 2022 and 2023 to 19 across 2024 to 2026, just as user prices fell. The 2026 evidence is thinner than its seven bids suggest: five were one buyer taking five Borders parcels on a single day, 17 March 2026, at the valuation to the penny, roughly twice the recent user price. Valuations had risen smoothly beforehand, with no jump when the bid appeared, so the platform was not adjusting to the bid.
+
+Both prices are real, and they answer different questions. The valuation is a price the trade will pay. The traded price is what you can get when you need to sell. In 2024 to 2026, almost nobody was offered the first.
+
+## Costs and timing
+
+**Evaporation is already in the price.** Casks lose just under 2% of their spirit a year, and write-ups often list this as a hidden cost. Here whisky trades per litre of pure alcohol as originally filled, so buyers price the loss in. Every number in this report is already net of it, and deducting it again would double-count.
+
+**Fixed storage costs bite hardest when prices fall.** The costs that matter are a 1.75% commission on each purchase and sale, and storage with insurance at £0.227 per litre per year. At a £7 valuation, that is about 3% a year. At the £1 a litre some parcels traded at in 2026, it is over 20%. As a check, our cost model reproduces the platform's own reported net returns on its 301 completed bulk exits to within a median of 0.07 percentage points.
+
+The table below buys every parcel at its first recorded trade and sells at a later trade, after commission and storage, for parcels held for at least a year.
+
+![Holding-period returns after commission and storage, parcels held at least a year.](table2-holding-returns.png)
+
+For 44 parcels, the storage bills came to more than the whisky sold for. Some of the +17.5% was earned before 2022, when trades still tracked valuations, but the outcome depended almost entirely on whether you sold before 2024, and the still-rising valuations gave holders no signal to do so. The platform's reported 10% to 17% a year on completed bulk exits is real, but it counts only parcels that found a bulk buyer, almost all in 2022 and 2023. Our model also ignores the £3 monthly storage minimum, so for small investors the real figures would be worse.
+
+## The takeaway
+
+**For investors: a price nobody pays is not a price.** Whisky's stability was largely a property of how it was measured, not of the asset itself, and any rarely traded asset priced by valuation can look the same. Cliff Asness of AQR calls it "volatility laundering". UK open-ended property funds suspended withdrawals after the 2016 Brexit vote and again in March 2020, leaving investors holding units at published values they could not sell at.
+
+**The caveat:** these are equal-weighted indices from a single platform over 57 months, and the standard error on each Sharpe ratio is about 0.47. Geltner's method assumes true returns are unpredictable. The results show that valuations overstated stability, not exactly how risky whisky really is.
+
+## Key terms
+
+**Valuation.** The price a platform or valuer says an asset is worth. It may differ from what anyone actually paid.
+
+**Traded price.** The price at which a deal actually happened. Here, the median deal in a month.
+
+**Appraisal lag (smoothing).** Valuations that move only part of the way towards new information, so reported returns look calmer than true returns.
+
+**Desmoothing.** A correction (here Geltner's) that strips out the effect of smoothing to estimate true volatility.
+
+**Sharpe ratio.** Return above the risk-free rate, per unit of volatility.
+
+**Autocorrelation.** How strongly one period's return predicts the next. A high figure in reported returns is a warning sign of smoothing.
+
+**Bulk trade bid.** A bid by a distiller or blender to buy stock from the platform's users in volume.
+
+**Litre of pure alcohol.** The standard pricing unit for cask whisky: volume adjusted for alcohol strength.

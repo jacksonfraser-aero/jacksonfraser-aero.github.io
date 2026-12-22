@@ -1,0 +1,14 @@
+---
+title: "Volatility smile pricer"
+description: "C++ Black-Scholes and binomial pricer with Greeks, a Python implied-vol smile on AAPL options, and a delta-hedging comparison under flat and smile vol."
+order: 3
+categories: [options, C++, Python]
+---
+
+**Question.** Does fitting the smile change the hedge, or only the price?
+
+**Method.** C++ pricing engine (Black-Scholes, binomial tree, analytical Greeks) tested against put-call parity and finite-difference Greeks with Catch2 and CI. A Python layer backs out implied vols from one AAPL expiry, fits the smile, and adds a shifted lognormal mixture for the risk-neutral density.
+
+**Result.** At daily rebalancing, the smile moves the selling price more than it moves the hedge.
+
+[Code on GitHub](https://github.com/jacksonfraser-aero/vol-smile-pricer)

@@ -1,0 +1,14 @@
+---
+title: "Weather and golf demand"
+description: "OLS model of rounds played against Open-Meteo weather, with a Streamlit dashboard."
+order: 5
+categories: [regression, statsmodels, Streamlit]
+---
+
+**Question.** How much does weather actually move demand on a links course?
+
+**Method.** OLS on daily rounds against real Open-Meteo weather, controlling for seasonality. The public version uses synthetic rounds data.
+
+**Result.** Wind has no independent effect once seasonality is controlled for, which contradicts a common operating assumption.
+
+[Code on GitHub](https://github.com/jacksonfraser-aero/golf-weather-revenue-model)

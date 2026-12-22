@@ -1,0 +1,10 @@
+---
+title: "Writing"
+toc: false
+listing:
+  contents: posts
+  type: default
+  sort: "date desc"
+  fields: [title, description, reading-time, categories]
+  categories: true
+---

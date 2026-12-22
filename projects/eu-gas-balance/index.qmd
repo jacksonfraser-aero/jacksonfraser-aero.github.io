@@ -1,0 +1,12 @@
+---
+title: "European gas balance"
+description: "Supply and demand balance for European gas from public storage, flow and LNG data, with a dashboard. Work in progress, winter 2026-27."
+order: 2
+categories: [commodities, energy, Python]
+---
+
+**Question.** Given current storage, flows and LNG arrivals, where does European gas storage end the winter?
+
+**Status.** In progress over winter 2026-27. Notes will be posted to [Writing](../../writing.qmd) as it develops.
+
+[Code on GitHub](https://github.com/jacksonfraser-aero/eu-gas-balance)

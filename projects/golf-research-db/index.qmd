@@ -1,0 +1,12 @@
+---
+title: "Point-in-time pricing database"
+description: "Bitemporal PostgreSQL schema for dynamic tee-time pricing, with a lookahead-free backtest."
+order: 6
+categories: [PostgreSQL, backtesting]
+---
+
+**Question.** How do you backtest a pricing rule using only what was known at the time?
+
+**Method.** Bitemporal schema with SCD Type 2 price history and LATERAL-join point-in-time reconstruction. The data is synthetic, and forecast error and recovery rates are swept rather than fitted.
+
+[Code on GitHub](https://github.com/jacksonfraser-aero/golf-research-db)

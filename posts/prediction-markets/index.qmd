@@ -1,0 +1,81 @@
+---
+title: "Pricing the Vote: How Prediction Markets Turn Uncertainty into Probability"
+description: "A market price looks like a probability, but it is not quite one. Taking apart the US Senate midterm markets on Kalshi to see what they really say."
+date: 2026-10-08
+categories: [prediction markets, market microstructure, copulas]
+---
+
+*Originally published in [The UofG Finance Brief](https://uofgfinancebrief.substack.com/p/pricing-the-vote-how-prediction-markets), 8 October 2026.*
+
+## In brief
+
+- **Price is not probability.** Buying both sides of the Senate control market costs $1.02 for a guaranteed $1. That extra 2¢ is the margin.
+- **The two markets disagree.** After removing the margin, the seat market gives Republicans a 33% chance of control. The control market says 36%.
+- **There is no free lunch.** Locking in that gap costs $1.05 per $1 guaranteed, so the gap stays.
+- **The races move together.** Treat them as independent and Republican control drops to 22%. The market's 36% implies a correlation of about 0.35.
+
+## Why this matters now
+
+Prediction markets are going institutional. Kalshi and Polymarket have gained legal clearance and are seeing record volumes ahead of key political events, and Susquehanna (SIG) is now providing two-sided liquidity. Contracts trade between 0¢ and 100¢, pricing binary event risk in real time. Quants treat these prices as live information aggregators that often react faster than polls. They are also a clean case study in order books, bid-ask spreads and adverse selection.
+
+## Is 62¢ really 62%?
+
+A 62¢ contract is often read as a 62% chance. That is only approximately correct. A contract pays $1 if the event happens and $0 if it does not, which suggests the price should equal the probability. It does not.
+
+Right now on Kalshi, a Republican Senate control contract costs 37¢ and Democratic control costs 65¢. Buy both and you pay $1.02 for a guaranteed $1. The extra 2¢ shows that a price is not quite a probability.
+
+## The hidden margin
+
+Overround is the sum of all outcome prices minus $1. It is the margin you pay to trade. On the control market, it is 2%. On Kalshi's seat-count market, which is split into 15 Republican seat buckets, it is 15%: buying every bucket costs $1.15, while selling all of them raises only 95¢.
+
+The naive fix is to divide every price by 1.15, but that ignores where the margin sits. Shin's (1993) model treats the margin as the market maker's safety net against better-informed traders, so it removes proportionally more from the longshots. In the seat market, this lowers the probability of Republican control from a naive 34.8% to 33.0%.
+
+## What the seat market implies
+
+![Ask price (light green) against Shin-adjusted probability (dark green). Source: Kalshi public market data, 12:20, 7 Oct 2026.](fig1-seat-market.png)
+
+The most likely single outcome is that Republicans hold 48 seats after the midterms, two short of control. Add up every Shin-adjusted bucket from 50 seats upward and Republicans are 33% to control, yet the control market prices 36%. Same Senate, a three-point gap. The textbook answer is to buy the cheap side, sell the dear side and pocket the difference. So we ran the numbers:
+
+![Cost of locking in the gap between the seat and control markets.](table1-arbitrage.png)
+
+## One bet, not 35
+
+![Source: Kalshi public market data, 12:20, 7 Oct 2026. One-factor Gaussian copula, 200,000 simulations.](fig2-copula.png)
+
+Only 8 of the 35 Senate races are truly competitive: Alaska, Michigan, Texas, Ohio, Maine, Iowa, Kansas and Nebraska. Treat them as independent coin flips at their market odds and Republican control comes out at just 22%. The market says 36%.
+
+The difference is correlation: a national swing would hit every race at once. To measure it, we used a one-factor Gaussian copula, the same family of model banks used to price CDOs before 2008. Each race is a common national swing plus local noise, and $\rho$ is the national share.
+
+Matching the control price gives $\rho = 0.35$. Matching the spread of the seat market gives 0.36. Two different markets, two different methods, the same answer.
+
+## What the market believes
+
+Correlation upends everything. If the races were independent, each side's seat tally would swing by about 1.7 seats (one standard deviation). The market implies 3.2. The probability of Republicans holding 53 or more seats goes from a 0.5% long shot to roughly 1 in 10.
+
+**The takeaway for traders:** correlated bets are really one bet. Five positions on five Senate markets are one position on the national mood, and should be sized that way.
+
+**The caveat:** the model assumes a single national factor and Gaussian dependence. It explains how the market is priced, not what will necessarily happen.
+
+## Key terms
+
+**Implied probability.** The chance of an event suggested by a contract's price, before adjusting for the margin.
+
+**Overround.** Total price of all outcomes minus $1. The built-in margin of a market.
+
+**Bid-ask spread.** The gap between the best price to sell at and the best price to buy at. The cost of trading immediately.
+
+**Shin adjustment.** A method for removing the margin that takes more from longshots, since the margin protects the market maker from informed traders.
+
+**Correlation ($\rho$).** How strongly outcomes move together. Here, the share of each race driven by the national swing.
+
+**Gaussian copula.** A model that links separate outcomes through a shared factor, using normal-distribution dependence.
+
+## Test yourself
+
+1. Two Senate races are each priced at a 60% chance of a Republican win. What is the chance of winning both if they are independent, and if they are perfectly correlated?
+
+   *Independent: 0.6 × 0.6 = 36%. Perfectly correlated: 60%, because winning one means winning both. The real answer lies between the two, which is exactly what the copula's $\rho$ measures.*
+
+2. A binary market prices "event happens" at 37¢ and "event does not happen" at 65¢. What is the overround, and what is a simple de-margined probability for the event?
+
+   *The prices sum to $1.02, so the overround is 2%. Dividing by 1.02 gives 37 ÷ 1.02 ≈ 36.3%, consistent with the 36% control price used above.*
