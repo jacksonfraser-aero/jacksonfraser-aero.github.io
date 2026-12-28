@@ -7,7 +7,7 @@ categories: [commodities, energy, forecasting, Python]
 
 **Question.** Given storage in mid-December, where does gas storage end the winter in Europe and the US, and how much of that can be known in advance?
 
-**Status.** Built over winter 2026-27. Figures below are as of 16 December 2026 and are refreshed in early January.
+**Status.** Built over winter 2026-27. Figures below are as of 22 December 2026 (US: 18 December 2026) and are refreshed in early January.
 
 ## Results
 
@@ -15,7 +15,7 @@ categories: [commodities, energy, forecasting, Python]
 
 **How good is it.** Each backtest winter uses only what was known on 15 December. On the four winters with a full five-year history, the forecast's error is 52 TWh, against 86 TWh for the five-year average and 70 TWh for persistence. It beats the five-year average in all four, but persistence in only two of the four.
 
-**United States.** The same approach on weekly EIA data puts end-of-March 2027 at a median of 1,686 Bcf, about 140 Bcf below the five-year average. On comparable winters it does not beat the five-year average, and the write-up explains why.
+**United States.** The same approach on weekly EIA data puts end-of-March 2027 at a median of 1,686 Bcf, about 140 Bcf below the five-year average. On comparable winters it does not beat the five-year average, and the [README](https://github.com/jacksonfraser-aero/eu-gas-balance#united-states) explains why.
 
 **Tracking LNG cargoes.** I counted laden LNG carriers crossing into the Baltic using Danish Maritime Authority AIS data. Over three winters, my estimate of the energy they carried is within 12% of what terminals in Poland, Lithuania and Finland reported unloading. Of 122 cargoes, 80% match an unloading within 3 days, against 60% when each winter's crossing dates are shifted at random.
 
