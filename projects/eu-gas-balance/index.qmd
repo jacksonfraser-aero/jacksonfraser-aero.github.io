@@ -1,12 +1,26 @@
 ---
 title: "European gas balance"
-description: "Supply and demand balance for European gas from public storage, flow and LNG data, with a dashboard. Work in progress, winter 2026-27."
+description: "Forecasts of end-of-winter gas storage for Europe and the US from weather and LNG, with point-in-time backtests and LNG cargoes tracked through the Danish straits from AIS."
 order: 2
-categories: [commodities, energy, Python]
+categories: [commodities, energy, forecasting, Python]
 ---
 
-**Question.** Given current storage, flows and LNG arrivals, where does European gas storage end the winter?
+**Question.** Given storage in mid-December, where does gas storage end the winter in Europe and the US, and how much of that can be known in advance?
 
-**Status.** In progress over winter 2026-27. Notes will be posted to [Writing](../../writing.qmd) as it develops.
+**Status.** Built over winter 2026-27. Figures below are as of 16 December 2026 and are refreshed in early January.
 
-[Code on GitHub](https://github.com/jacksonfraser-aero/eu-gas-balance)
+## Results
+
+**Europe.** EU storage held 640 TWh (56.5% full) on 16 December, the lowest mid-December level since 2017. Replaying 35 winters of weather, the median end-of-March level is 14.7%, with a 1-in-10 range of 5% to 22%. The backtest over-draws on average, so the true figure is more likely nearer 19%.
+
+**How good is it.** Each backtest winter uses only what was known on 15 December. On the four winters with a full five-year history, the forecast's error is 52 TWh, against 86 TWh for the five-year average and 70 TWh for persistence. It beats the five-year average every winter, but persistence in only two of the four.
+
+**United States.** The same approach on weekly EIA data puts end-of-March 2027 at a median of 1,686 Bcf, about 140 Bcf below the five-year average. On comparable winters it does not beat the five-year average, and the write-up explains why.
+
+**Tracking LNG cargoes.** I counted laden LNG carriers crossing into the Baltic using Danish Maritime Authority AIS data. Over three winters, the energy they carried is within 11% of what terminals in Poland, Lithuania and Finland reported unloading. Of 122 cargoes, 80% match an unloading within 3 days, against 60% when each winter's crossing dates are shifted at random.
+
+## How it was built
+
+The data loaders were written by agents working from written briefs in separate git branches. I wrote the models and the backtests, and reviewed and merged every change. A reviewer agent checks each pull request for lookahead and leakage, and the [agent log](https://github.com/jacksonfraser-aero/eu-gas-balance/blob/main/AGENT_LOG.md) records what went wrong and how it was caught.
+
+[Dashboard](https://jacksonfraser-aero.github.io/eu-gas-balance/) · [Write-up](https://github.com/jacksonfraser-aero/eu-gas-balance/blob/main/NOTE.md) · [Code on GitHub](https://github.com/jacksonfraser-aero/eu-gas-balance)
