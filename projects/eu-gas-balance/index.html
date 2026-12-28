@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Supply and demand balance for European gas from public storage, flow and LNG data, with a dashboard. Work in progress, winter 2026-27.">
+<meta name="description" content="Forecasts of end-of-winter gas storage for Europe and the US from weather and LNG, with point-in-time backtests and LNG cargoes tracked through the Danish straits from AIS.">
 
 <title>European gas balance – Jackson Fraser</title>
 <style>
@@ -128,8 +128,15 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#results" id="toc-results" class="nav-link active" data-scroll-target="#results">Results</a></li>
+  <li><a href="#how-it-was-built" id="toc-how-it-was-built" class="nav-link" data-scroll-target="#how-it-was-built">How it was built</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -140,13 +147,14 @@ ul.task-list li input[type="checkbox"] {
   <div class="quarto-categories">
     <div class="quarto-category">commodities</div>
     <div class="quarto-category">energy</div>
+    <div class="quarto-category">forecasting</div>
     <div class="quarto-category">Python</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    Supply and demand balance for European gas from public storage, flow and LNG data, with a dashboard. Work in progress, winter 2026-27.
+    Forecasts of end-of-winter gas storage for Europe and the US from weather and LNG, with point-in-time backtests and LNG cargoes tracked through the Danish straits from AIS.
   </div>
 </div>
 
@@ -163,11 +171,22 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Question.</strong> Given current storage, flows and LNG arrivals, where does European gas storage end the winter?</p>
-<p><strong>Status.</strong> In progress over winter 2026-27. Notes will be posted to <a href="../../writing.html">Writing</a> as it develops.</p>
-<p><a href="https://github.com/jacksonfraser-aero/eu-gas-balance">Code on GitHub</a></p>
+<p><strong>Question.</strong> Given storage in mid-December, where does gas storage end the winter in Europe and the US, and how much of that can be known in advance?</p>
+<p><strong>Status.</strong> Built over winter 2026-27. Figures below are as of 16 December 2026 and are refreshed in early January.</p>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<p><strong>Europe.</strong> EU storage held 640 TWh (56.5% full) on 16 December, the lowest mid-December level since 2017. Replaying 35 winters of weather, the median end-of-March level is 14.7%, with a 1-in-10 range of 5% to 22%. The backtest over-draws on average, so the true figure is more likely nearer 19%.</p>
+<p><strong>How good is it.</strong> Each backtest winter uses only what was known on 15 December. On the four winters with a full five-year history, the forecast’s error is 52 TWh, against 86 TWh for the five-year average and 70 TWh for persistence. It beats the five-year average every winter, but persistence in only two of the four.</p>
+<p><strong>United States.</strong> The same approach on weekly EIA data puts end-of-March 2027 at a median of 1,686 Bcf, about 140 Bcf below the five-year average. On comparable winters it does not beat the five-year average, and the write-up explains why.</p>
+<p><strong>Tracking LNG cargoes.</strong> I counted laden LNG carriers crossing into the Baltic using Danish Maritime Authority AIS data. Over three winters, the energy they carried is within 11% of what terminals in Poland, Lithuania and Finland reported unloading. Of 122 cargoes, 80% match an unloading within 3 days, against 60% when each winter’s crossing dates are shifted at random.</p>
+</section>
+<section id="how-it-was-built" class="level2">
+<h2 class="anchored" data-anchor-id="how-it-was-built">How it was built</h2>
+<p>The data loaders were written by agents working from written briefs in separate git branches. I wrote the models and the backtests, and reviewed and merged every change. A reviewer agent checks each pull request for lookahead and leakage, and the <a href="https://github.com/jacksonfraser-aero/eu-gas-balance/blob/main/AGENT_LOG.md">agent log</a> records what went wrong and how it was caught.</p>
+<p><a href="https://jacksonfraser-aero.github.io/eu-gas-balance/">Dashboard</a> · <a href="https://github.com/jacksonfraser-aero/eu-gas-balance/blob/main/NOTE.md">Write-up</a> · <a href="https://github.com/jacksonfraser-aero/eu-gas-balance">Code on GitHub</a></p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

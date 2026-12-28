@@ -18,7 +18,7 @@
     "href": "index.html#selected-projects",
     "title": "Jackson Fraser",
     "section": "Selected projects",
-    "text": "Selected projects\n\n\n\n\n\n\n\nTwo prices for the same cask\n\n\nWhisky cask valuations against 744,000 real traded prices: desmoothing, cost modelling and what the platform’s Sharpe ratio is really worth.\n\n\n\n\n\n\n\n\n\nEuropean gas balance\n\n\nSupply and demand balance for European gas from public storage, flow and LNG data, with a dashboard. Work in progress, winter 2026-27.\n\n\n\n\n\n\n\n\n\nVolatility smile pricer\n\n\nC++ Black-Scholes and binomial pricer with Greeks, a Python implied-vol smile on AAPL options, and a delta-hedging comparison under flat and smile vol.\n\n\n\n\n\nNo matching items\n\nAll projects"
+    "text": "Selected projects\n\n\n\n\n\n\n\nTwo prices for the same cask\n\n\nWhisky cask valuations against 744,000 real traded prices: desmoothing, cost modelling and what the platform’s Sharpe ratio is really worth.\n\n\n\n\n\n\n\n\n\nEuropean gas balance\n\n\nForecasts of end-of-winter gas storage for Europe and the US from weather and LNG, with point-in-time backtests and LNG cargoes tracked through the Danish straits from AIS.\n\n\n\n\n\n\n\n\n\nVolatility smile pricer\n\n\nC++ Black-Scholes and binomial pricer with Greeks, a Python implied-vol smile on AAPL options, and a delta-hedging comparison under flat and smile vol.\n\n\n\n\n\nNo matching items\n\nAll projects"
   },
   {
     "objectID": "index.html#recent-writing",
@@ -284,14 +284,28 @@
     "href": "projects/eu-gas-balance/index.html",
     "title": "European gas balance",
     "section": "",
-    "text": "Question. Given current storage, flows and LNG arrivals, where does European gas storage end the winter?\nStatus. In progress over winter 2026-27. Notes will be posted to Writing as it develops.\nCode on GitHub"
+    "text": "Question. Given storage in mid-December, where does gas storage end the winter in Europe and the US, and how much of that can be known in advance?\nStatus. Built over winter 2026-27. Figures below are as of 16 December 2026 and are refreshed in early January."
+  },
+  {
+    "objectID": "projects/eu-gas-balance/index.html#results",
+    "href": "projects/eu-gas-balance/index.html#results",
+    "title": "European gas balance",
+    "section": "Results",
+    "text": "Results\nEurope. EU storage held 640 TWh (56.5% full) on 16 December, the lowest mid-December level since 2017. Replaying 35 winters of weather, the median end-of-March level is 14.7%, with a 1-in-10 range of 5% to 22%. The backtest over-draws on average, so the true figure is more likely nearer 19%.\nHow good is it. Each backtest winter uses only what was known on 15 December. On the four winters with a full five-year history, the forecast’s error is 52 TWh, against 86 TWh for the five-year average and 70 TWh for persistence. It beats the five-year average every winter, but persistence in only two of the four.\nUnited States. The same approach on weekly EIA data puts end-of-March 2027 at a median of 1,686 Bcf, about 140 Bcf below the five-year average. On comparable winters it does not beat the five-year average, and the write-up explains why.\nTracking LNG cargoes. I counted laden LNG carriers crossing into the Baltic using Danish Maritime Authority AIS data. Over three winters, the energy they carried is within 11% of what terminals in Poland, Lithuania and Finland reported unloading. Of 122 cargoes, 80% match an unloading within 3 days, against 60% when each winter’s crossing dates are shifted at random."
+  },
+  {
+    "objectID": "projects/eu-gas-balance/index.html#how-it-was-built",
+    "href": "projects/eu-gas-balance/index.html#how-it-was-built",
+    "title": "European gas balance",
+    "section": "How it was built",
+    "text": "How it was built\nThe data loaders were written by agents working from written briefs in separate git branches. I wrote the models and the backtests, and reviewed and merged every change. A reviewer agent checks each pull request for lookahead and leakage, and the agent log records what went wrong and how it was caught.\nDashboard · Write-up · Code on GitHub"
   },
   {
     "objectID": "projects.html",
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "Two prices for the same cask\n\n\n\nalternative assets\n\nreal data\n\ndesmoothing\n\n\n\nWhisky cask valuations against 744,000 real traded prices: desmoothing, cost modelling and what the platform’s Sharpe ratio is really worth.\n\n\n\n\n\n\n\n\n\nEuropean gas balance\n\n\n\ncommodities\n\nenergy\n\nPython\n\n\n\nSupply and demand balance for European gas from public storage, flow and LNG data, with a dashboard. Work in progress, winter 2026-27.\n\n\n\n\n\n\n\n\n\nVolatility smile pricer\n\n\n\noptions\n\nC++\n\nPython\n\n\n\nC++ Black-Scholes and binomial pricer with Greeks, a Python implied-vol smile on AAPL options, and a delta-hedging comparison under flat and smile vol.\n\n\n\n\n\n\n\n\n\nKelly betting and market making\n\n\n\nmarket making\n\nreinforcement learning\n\nMonte Carlo\n\n\n\nMonte Carlo studies of bet sizing under estimated edges, a market maker against informed flow, and a Q-learning quoter.\n\n\n\n\n\n\n\n\n\nWeather and golf demand\n\n\n\nregression\n\nstatsmodels\n\nStreamlit\n\n\n\nOLS model of rounds played against Open-Meteo weather, with a Streamlit dashboard.\n\n\n\n\n\n\n\n\n\nPoint-in-time pricing database\n\n\n\nPostgreSQL\n\nbacktesting\n\n\n\nBitemporal PostgreSQL schema for dynamic tee-time pricing, with a lookahead-free backtest.\n\n\n\n\n\n\n\n\n\nF-16 flight simulator\n\n\n\naerospace\n\nsimulation\n\n\n\nNonlinear six-degree-of-freedom flight dynamics model of the F-16 in Python.\n\n\n\n\n\nNo matching items"
+    "text": "Two prices for the same cask\n\n\n\nalternative assets\n\nreal data\n\ndesmoothing\n\n\n\nWhisky cask valuations against 744,000 real traded prices: desmoothing, cost modelling and what the platform’s Sharpe ratio is really worth.\n\n\n\n\n\n\n\n\n\nEuropean gas balance\n\n\n\ncommodities\n\nenergy\n\nforecasting\n\nPython\n\n\n\nForecasts of end-of-winter gas storage for Europe and the US from weather and LNG, with point-in-time backtests and LNG cargoes tracked through the Danish straits from AIS.\n\n\n\n\n\n\n\n\n\nVolatility smile pricer\n\n\n\noptions\n\nC++\n\nPython\n\n\n\nC++ Black-Scholes and binomial pricer with Greeks, a Python implied-vol smile on AAPL options, and a delta-hedging comparison under flat and smile vol.\n\n\n\n\n\n\n\n\n\nKelly betting and market making\n\n\n\nmarket making\n\nreinforcement learning\n\nMonte Carlo\n\n\n\nMonte Carlo studies of bet sizing under estimated edges, a market maker against informed flow, and a Q-learning quoter.\n\n\n\n\n\n\n\n\n\nWeather and golf demand\n\n\n\nregression\n\nstatsmodels\n\nStreamlit\n\n\n\nOLS model of rounds played against Open-Meteo weather, with a Streamlit dashboard.\n\n\n\n\n\n\n\n\n\nPoint-in-time pricing database\n\n\n\nPostgreSQL\n\nbacktesting\n\n\n\nBitemporal PostgreSQL schema for dynamic tee-time pricing, with a lookahead-free backtest.\n\n\n\n\n\n\n\n\n\nF-16 flight simulator\n\n\n\naerospace\n\nsimulation\n\n\n\nNonlinear six-degree-of-freedom flight dynamics model of the F-16 in Python.\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",
