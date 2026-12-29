@@ -11,4 +11,3 @@ categories: [regression, statsmodels, Streamlit]
 
 **Result.** Wind has no independent effect once seasonality is controlled for, which contradicts a common operating assumption.
 
-[Code on GitHub](https://github.com/jacksonfraser-aero/golf-weather-revenue-model)
