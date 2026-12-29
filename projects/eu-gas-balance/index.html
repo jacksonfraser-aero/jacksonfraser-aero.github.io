@@ -44,6 +44,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-99662b1b0cca3719a20018e7fc84cb08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -173,16 +175,20 @@ ul.task-list li input[type="checkbox"] {
 
 <p><strong>Question.</strong> Given storage in mid-December, where does gas storage end the winter in Europe and the US, and how much of that can be known in advance?</p>
 <p><strong>Status.</strong> Built in December 2026. Figures below are as of 22 December 2026 (US: 18 December 2026), and I plan to refresh them in early January.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="ships.mp4"></video></div>
+<p><em>LNG carriers through the Danish straits in January and February 2026. A cargo is counted when a laden carrier crosses the dashed line; the strip below compares crossings with terminal unloadings.</em></p>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
 <p><strong>Europe.</strong> EU storage held 622 TWh (54.9% full) on 22 December, after the lowest mid-December level since at least 2017, with most Qatari LNG cut off since the Strait of Hormuz closed in early March. Replaying 35 winters of weather, the median end-of-March level is 15.3%, and 80% of the weather years end between 6.3% and 22.5%. In backtests the model over-draws by about 51 TWh on average, mostly because the weather came in milder than my normals; if that carries over, the median would be about 20%.</p>
+<p><img src="forecast_fan.png" class="img-fluid"></p>
+<p><strong>What it means for the summer.</strong> Refilling to 80% by autumn would need about 680 to 730 TWh of injection, depending on whether March ends nearer 15% or 20%, and reaching 90% about 790 to 845 TWh, so Europe is likely to be competing hard for LNG cargoes all summer. LNG matters at the margin too: 0.5 TWh/d more or less, about 3 cargoes a week, moves end-of-March storage by about 3 points.</p>
 <p><strong>How good is it.</strong> Each backtest winter uses only data dated up to 15 December, in the version published today. On the four winters with a full five-year history, the forecast’s error is 52 TWh, against 85 TWh for the five-year average and 69 TWh for persistence. It beats the five-year average in all four, but persistence in only two of the four.</p>
 <p><strong>United States.</strong> A similar model on weekly EIA data puts end-of-March 2027 at a median of 1,686 Bcf, about 140 Bcf below the five-year average. On comparable winters it does not beat the five-year average, and the <a href="https://github.com/jacksonfraser-aero/eu-gas-balance#united-states">README</a> explains why.</p>
 <p><strong>Tracking LNG cargoes.</strong> I counted laden LNG carriers crossing into the Baltic using Danish Maritime Authority AIS data. Over two winters and the start of a third, my estimate of the energy they carried is within 12% of what I infer terminals in Poland, Lithuania and Finland unloaded. Of 122 cargoes, 80% match an unloading within 3 days, against 60% when each winter’s crossing dates are shifted at random.</p>
 </section>
 <section id="how-it-was-built" class="level2">
 <h2 class="anchored" data-anchor-id="how-it-was-built">How it was built</h2>
-<p>Coding agents wrote the two US data loaders and the region refactor, working from written briefs in separate git branches. I reviewed and merged every change. The dashboard was written with a coding assistant, since I don’t write HTML or JavaScript; I wrote the content, chose what it shows and checked its numbers against my model. A reviewer agent checked the agents’ pull requests for lookahead and leakage, and the <a href="https://github.com/jacksonfraser-aero/eu-gas-balance/blob/main/AGENT_LOG.md">agent log</a> records what went wrong and how it was caught.</p>
+<p>Coding agents wrote the two US data loaders and the region refactor, working from written briefs in separate git branches. I reviewed and merged every change they made. The dashboard was written with a coding assistant, since I don’t write HTML or JavaScript; I wrote the content, chose what it shows and checked its numbers against my model. A reviewer agent checked the agents’ pull requests (#1 to #5) for lookahead and leakage, and the <a href="https://github.com/jacksonfraser-aero/eu-gas-balance/blob/main/AGENT_LOG.md">agent log</a> records what went wrong and how it was caught.</p>
 <p><a href="https://jacksonfraser-aero.github.io/eu-gas-balance/">Dashboard</a> · <a href="https://github.com/jacksonfraser-aero/eu-gas-balance/blob/main/NOTE.md">Write-up</a> · <a href="https://github.com/jacksonfraser-aero/eu-gas-balance">Code on GitHub</a></p>
 
 
@@ -603,6 +609,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
   </div>
 </footer>
+<script>videojs(video_shortcode_videojs_video1);</script>
 
 
 

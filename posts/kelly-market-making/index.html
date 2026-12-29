@@ -183,6 +183,12 @@ window.Quarto = {
       </div>
     </div>
     
+      <div>
+      <div class="quarto-title-meta-heading">Modified</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date-modified">December 29, 2026</p>
+      </div>
+    </div>
       
     </div>
     
@@ -195,7 +201,7 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary">Summary</a></li>
   <li><a href="#motivation" id="toc-motivation" class="nav-link" data-scroll-target="#motivation">Motivation</a></li>
   <li><a href="#section-1-bet-sizing" id="toc-section-1-bet-sizing" class="nav-link" data-scroll-target="#section-1-bet-sizing">Section 1: Bet sizing</a>
   <ul class="collapse">
@@ -229,9 +235,9 @@ window.Quarto = {
 
 
 
-<section id="abstract" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="abstract">Abstract</h2>
-<p>This project studies two connected problems in quantitative decision-making. The first is <strong>bet sizing</strong>: given a repeated favourable bet, what fraction of wealth should be staked, and how does the answer change when the bettor’s edge is estimated rather than known? The second is <strong>market making</strong>: how should a dealer quote bid and ask prices for an asset of unknown value when some counterparties are better informed, and can a model-free reinforcement-learning agent recover a good quoting policy from the order flow alone? All results are produced by Monte Carlo simulation in Python (numpy), with a fully unit-tested codebase and reproducible, seeded experiments. Headline findings: (i) estimation noise and bias push optimal bet sizing materially below full Kelly, quantifying the practitioner’s preference for fractional Kelly; (ii) a fixed-spread market maker’s losses to informed flow are structural, not unlucky, and a Bayesian maker that treats every fill <em>and every pass</em> as evidence remains profitable even when 60% of traders are informed; and (iii) a tabular Q-learning agent observing only four coarse features recovers roughly half of the performance gap between a never-adapting maker and the Bayesian benchmark.</p>
+<section id="summary" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="summary">Summary</h2>
+<p>This project studies two connected problems in quantitative decision-making. The first is <strong>bet sizing</strong>: given a repeated favourable bet, what fraction of wealth should be staked, and how does the answer change when the bettor’s edge is estimated rather than known? The second is <strong>market making</strong>: how should a dealer quote bid and ask prices for an asset of unknown value when some counterparties are better informed, and can a model-free reinforcement-learning agent recover a good quoting policy from the order flow alone? All results are produced by Monte Carlo simulation in Python (numpy), with unit-tested code and reproducible, seeded experiments. Headline findings: (i) estimation noise and bias push optimal bet sizing materially below full Kelly, quantifying the practitioner’s preference for fractional Kelly; (ii) a fixed-spread market maker loses to informed flow because it never updates its quotes, and a Bayesian maker that treats every fill <em>and every pass</em> as evidence remains profitable even when 60% of traders are informed; and (iii) a tabular Q-learning agent observing only four coarse features recovers roughly half of the performance gap between a never-adapting maker and the Bayesian benchmark.</p>
 </section>
 <section id="motivation" class="level2">
 <h2 class="anchored" data-anchor-id="motivation">Motivation</h2>
@@ -293,7 +299,7 @@ f^* = \frac{bp - q}{b},
 </tr>
 </tbody>
 </table>
-<p>Three observations. Full Kelly maximises <em>median</em> growth, as theory predicts. Double Kelly sits almost exactly at the zero-growth crossing of <span class="math inline">\(g(f)\)</span>: its median path goes nowhere while its <em>mean</em> explodes, because the mean of a multiplicative process is dominated by a vanishing set of lucky paths — a concrete demonstration that expected wealth is the wrong objective for compounded betting. And half Kelly concedes surprisingly little growth for a large reduction in drawdown risk, foreshadowing the next result.</p>
+<p>Three observations. Full Kelly maximises <em>median</em> growth, as theory predicts. Double Kelly sits almost exactly at the zero-growth crossing of <span class="math inline">\(g(f)\)</span>: its median path goes nowhere while its <em>mean</em> explodes, because the mean of a multiplicative process is dominated by a vanishing set of lucky paths. This is a concrete demonstration that expected wealth is the wrong objective for compounded betting. And half Kelly concedes surprisingly little growth for a large reduction in drawdown risk, foreshadowing the next result.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/growth_curve.png" class="img-fluid figure-img"></p>
@@ -309,7 +315,7 @@ f^* = \frac{bp - q}{b},
 </section>
 <section id="kelly-with-an-estimated-edge" class="level3">
 <h3 class="anchored" data-anchor-id="kelly-with-an-estimated-edge">Kelly with an estimated edge</h3>
-<p>Real bettors estimate <span class="math inline">\(p\)</span>. The study models a bettor who observes <span class="math inline">\(n\)</span> historical outcomes, forms the sample win rate <span class="math inline">\(\hat p\)</span>, and bets <span class="math inline">\(m \times f^*(\hat p)\)</span> — a <em>Kelly multiplier</em> <span class="math inline">\(m\)</span> applied to the Kelly fraction of the estimate — against the true <span class="math inline">\(p\)</span>.</p>
+<p>Real bettors estimate <span class="math inline">\(p\)</span>. The study models a bettor who observes <span class="math inline">\(n\)</span> historical outcomes, forms the sample win rate <span class="math inline">\(\hat p\)</span>, and bets <span class="math inline">\(m \times f^*(\hat p)\)</span>, a <em>Kelly multiplier</em> <span class="math inline">\(m\)</span> applied to the Kelly fraction of the estimate, against the true <span class="math inline">\(p\)</span>.</p>
 <p><strong>Noise.</strong> Sweeping <span class="math inline">\(m\)</span> for several history lengths, the growth-maximising multiplier falls as the estimate degrades:</p>
 <table class="caption-top table">
 <thead>
@@ -342,7 +348,7 @@ f^* = \frac{bp - q}{b},
 </tr>
 </tbody>
 </table>
-<p><strong>Bias.</strong> A bettor who believes <span class="math inline">\(p = 0.55\)</span> when the truth is <span class="math inline">\(0.52\)</span> — three points of overconfidence, easily produced by backtest overfitting — realises <em>negative</em> growth (<span class="math inline">\(-0.0035\)</span> per bet) at full Kelly on the believed edge, while <span class="math inline">\(m \approx 0.3\)</span> remains profitable.</p>
+<p><strong>Bias.</strong> A bettor who believes <span class="math inline">\(p = 0.55\)</span> when the truth is <span class="math inline">\(0.52\)</span>, three points of overconfidence and easily produced by backtest overfitting, realises <em>negative</em> growth (<span class="math inline">\(-0.0035\)</span> per bet) at full Kelly on the believed edge, while <span class="math inline">\(m \approx 0.3\)</span> remains profitable.</p>
 <p>The mechanism is the asymmetry of <span class="math inline">\(g(f)\)</span> visible in the growth-curve figure: errors that push <span class="math inline">\(f\)</span> beyond the peak cost more than equal errors short of it, so uncertainty shifts the optimum toward conservatism. This is the quantitative content of the practitioner’s rule “bet fractional Kelly.”</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -398,7 +404,7 @@ f^* = \frac{bp - q}{b},
 </tr>
 </tbody>
 </table>
-<p>In the example game plotted below, <span class="math inline">\(V = 3\)</span> — far below the prior — and informed traders sell into the maker’s bid for the entire game while it never updates. The loss is structural.</p>
+<p>In the example game plotted below, <span class="math inline">\(V = 3\)</span>, far below the prior, and informed traders sell into the maker’s bid for the entire game while it never updates. The loss comes from never updating, so it does not average out over more games.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/example_game.png" class="img-fluid figure-img"></p>
@@ -426,7 +432,7 @@ P(\text{sell} \mid v) &amp;= \tfrac{1-\phi}{2} + \phi\,\Pr(v + \varepsilon &lt; 
 P(\text{pass} \mid v) &amp;= \phi\,\Pr(\text{bid} \le v + \varepsilon \le \text{ask})
 \end{aligned}
 \]</span></p>
-<p>Noise traders never pass, so a pass is <em>pure signal</em> that <span class="math inline">\(V\)</span> lies inside the spread — an observation with no analogue in fill-only models, and one the convergence figure shows the maker exploiting.</p>
+<p>Noise traders never pass, so a pass is <em>pure signal</em> that <span class="math inline">\(V\)</span> lies inside the spread. Fill-only models have no such observation, and the convergence figure shows the maker using it.</p>
 <p>Tournament results (1,500 games per point):</p>
 <table class="caption-top table">
 <thead>
@@ -477,14 +483,14 @@ P(\text{pass} \mid v) &amp;= \phi\,\Pr(\text{bid} \le v + \varepsilon \le \text{
 <h2 class="anchored" data-anchor-id="section-3-a-reinforcement-learning-market-maker">Section 3: A reinforcement-learning market maker</h2>
 <section id="problem-formulation" class="level3">
 <h3 class="anchored" data-anchor-id="problem-formulation">Problem formulation</h3>
-<p>The scientific question: can a model-free agent, denied the game’s structure (<span class="math inline">\(\phi\)</span>, <span class="math inline">\(\sigma\)</span>, even the existence of informed traders), learn a quoting policy from experience? Because <span class="math inline">\(V\)</span> is hidden, the problem is a <strong>partially observable MDP</strong>; the theoretically sufficient state is the belief distribution over <span class="math inline">\(V\)</span>, which is exactly what the Bayesian maker tracks. The agent is instead given a deliberately crude, hand-crafted summary of history:</p>
+<p>The question here is whether a model-free agent, denied the game’s structure (<span class="math inline">\(\phi\)</span>, <span class="math inline">\(\sigma\)</span>, even the existence of informed traders), can learn a quoting policy from experience. Because <span class="math inline">\(V\)</span> is hidden, the problem is a <strong>partially observable MDP</strong>; the theoretically sufficient state is the belief distribution over <span class="math inline">\(V\)</span>, which is exactly what the Bayesian maker tracks. The agent is instead given a deliberately crude, hand-crafted summary of history:</p>
 <ol type="1">
-<li><strong>flow imbalance</strong> (buys minus sells so far) — the human player’s “which side keeps getting hit” signal;</li>
-<li><strong>quote-centre offset</strong> from the prior — without which imbalance is uninterpretable, since it cannot be known whether the imbalance has already been responded to;</li>
-<li><strong>inventory</strong> — settlement risk;</li>
-<li><strong>a coarse game clock</strong> — early rounds reward information gathering, late rounds punish open positions.</li>
+<li><strong>flow imbalance</strong> (buys minus sells so far), the human player’s “which side keeps getting hit” signal;</li>
+<li><strong>quote-centre offset</strong> from the prior, without which imbalance is uninterpretable, since it cannot be known whether the imbalance has already been responded to;</li>
+<li><strong>inventory</strong>, for settlement risk;</li>
+<li><strong>a coarse game clock</strong>, since early rounds reward information gathering and late rounds punish open positions.</li>
 </ol>
-<p>Each feature is discretised (bins <span class="math inline">\(7 \times 7 \times 5 \times 3\)</span>), and the action space is five discrete quote-centre moves <span class="math inline">\(\{-1.0, -0.5, 0, +0.5, +1.0\}\)</span> at a fixed <span class="math inline">\(\pm 1.0\)</span> spread. The reward is the per-fill mispricing (<span class="math inline">\(\text{ask} - V\)</span> on a sale, <span class="math inline">\(V - \text{bid}\)</span> on a purchase), which telescopes exactly to the settled P&amp;L — a property pinned by a unit test. <span class="math inline">\(V\)</span> appears in the reward <em>computation</em> during training but never in the observation: the standard training-signal/input distinction.</p>
+<p>Each feature is discretised (bins <span class="math inline">\(7 \times 7 \times 5 \times 3\)</span>), and the action space is five discrete quote-centre moves <span class="math inline">\(\{-1.0, -0.5, 0, +0.5, +1.0\}\)</span> at a fixed <span class="math inline">\(\pm 1.0\)</span> spread. The reward is the per-fill mispricing (<span class="math inline">\(\text{ask} - V\)</span> on a sale, <span class="math inline">\(V - \text{bid}\)</span> on a purchase), which telescopes exactly to the settled P&amp;L, a property pinned by a unit test. <span class="math inline">\(V\)</span> appears in the reward <em>computation</em> during training but never in the observation: the standard training-signal/input distinction.</p>
 </section>
 <section id="algorithm" class="level3">
 <h3 class="anchored" data-anchor-id="algorithm">Algorithm</h3>
@@ -497,7 +503,7 @@ Q(s,a) \leftarrow Q(s,a) + \alpha\left[r + \gamma \max_{a'} Q(s',a') - Q(s,a)\ri
 </section>
 <section id="results" class="level3">
 <h3 class="anchored" data-anchor-id="results">Results</h3>
-<p>A first 20,000-episode run with constant <span class="math inline">\(\alpha = 0.1\)</span> exhibited the characteristic instability of tabular Q-learning: evaluation oscillated between <span class="math inline">\(\approx 48\)</span> and <span class="math inline">\(\approx 18\)</span>, and the final-episode snapshot happened to score 20.7 — a bad snapshot of a decent agent. Halving <span class="math inline">\(\alpha\)</span> and keeping the best evaluated checkpoint produced a stable plateau and a final score of <strong>49.2 over 1,000 fresh held-out games</strong>, against a hold-still benchmark of <span class="math inline">\(\approx 29\)</span> and the Bayesian ceiling of <span class="math inline">\(\approx 68\)</span>: roughly half the naive-to-Bayesian gap recovered from four coarse features. State coverage was 29% of bins; most extreme feature combinations are unreachable in 100-round games.</p>
+<p>A first 20,000-episode run with constant <span class="math inline">\(\alpha = 0.1\)</span> exhibited the characteristic instability of tabular Q-learning: evaluation oscillated between <span class="math inline">\(\approx 48\)</span> and <span class="math inline">\(\approx 18\)</span>, and the final-episode snapshot happened to score 20.7, a bad snapshot of a decent agent. Halving <span class="math inline">\(\alpha\)</span> and keeping the best evaluated checkpoint produced a stable plateau and a final score of <strong>49.2 over 1,000 fresh held-out games</strong>, against a hold-still benchmark of <span class="math inline">\(\approx 29\)</span> and the Bayesian ceiling of <span class="math inline">\(\approx 68\)</span>: roughly half the naive-to-Bayesian gap recovered from four coarse features. State coverage was 29% of bins; most extreme feature combinations are unreachable in 100-round games.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/rl_learning_curve.png" class="img-fluid figure-img"></p>
@@ -543,14 +549,14 @@ Q(s,a) \leftarrow Q(s,a) + \alpha\left[r + \gamma \max_{a'} Q(s',a') - Q(s,a)\ri
 </section>
 <section id="policy-inspection" class="level3">
 <h3 class="anchored" data-anchor-id="policy-inspection">Policy inspection</h3>
-<p>Opening the trained table yielded three findings. (1) A design discovery: the maker is counterparty to every fill, so flow imbalance and inventory are deterministically linked (inventory equals negative imbalance); the observation has three effective degrees of freedom, not the four designed, explaining the 29% state coverage. (2) Q-values are dominated by state value: in many well-visited cells the best action’s margin is within estimation noise, so policy maps mask indifferent cells – the <em>value function</em> is learned much more precisely than the <em>policy</em>, a known property of small action gaps under noisy rewards. (3) The decisive cells show rediscovered flow-following (directional correlation <span class="math inline">\(+0.33\)</span> with the Bayesian maker’s empirical behaviour over 34 significant cells) together with a learned reversion floor: the agent quotes back upward into heavy sell flow once its centre falls below the plausible support of <span class="math inline">\(V\)</span>, structure it inferred from experience rather than being told.</p>
+<p>Opening the trained table yielded three findings. (1) A design discovery: the maker is counterparty to every fill, so flow imbalance and inventory are deterministically linked (inventory equals negative imbalance); the observation has three effective degrees of freedom, not the four designed, explaining the 29% state coverage. (2) Q-values are dominated by state value: in many well-visited cells the best action’s margin is within estimation noise, so policy maps mask indifferent cells; the <em>value function</em> is learned much more precisely than the <em>policy</em>, a known property of small action gaps under noisy rewards. (3) The decisive cells hint at flow-following (directional correlation <span class="math inline">\(+0.33\)</span> with the Bayesian maker’s empirical behaviour over 34 cells, just short of significance at 5%, so weak evidence) together with a learned reversion floor: the agent quotes back upward into heavy sell flow once its centre falls below the plausible support of <span class="math inline">\(V\)</span>, structure it inferred from experience rather than being told.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/policy_heatmap.png" class="img-fluid figure-img"></p>
 <figcaption>Learned policy (masked where indifferent) beside the Bayesian maker’s empirical behaviour.</figcaption>
 </figure>
 </div>
-<p><strong>Ablation: reward density.</strong> The dense per-fill reward and a sparse settlement-only reward have an <em>identical</em> total per episode – the only difference is when the agent receives it. Dense reaches its plateau (<span class="math inline">\(\approx 54\)</span>) within roughly 2,000 episodes; sparse eventually reaches a comparable level (<span class="math inline">\(\approx 43\)</span>) but only after a catastrophic early dip to <span class="math inline">\(-230\)</span> and roughly four times the episodes to stabilise. Same objective, same algorithm – the gap is entirely the cost of credit assignment across 100 undifferentiated steps.</p>
+<p><strong>Ablation: reward density.</strong> The dense per-fill reward and a sparse settlement-only reward have an <em>identical</em> total per episode; the only difference is when the agent receives it. Dense reaches its plateau (<span class="math inline">\(\approx 54\)</span>) within roughly 2,000 episodes; sparse eventually reaches a comparable level (<span class="math inline">\(\approx 43\)</span>) but only after a catastrophic early dip to <span class="math inline">\(-230\)</span> and roughly four times the episodes to stabilise. Since the objective and the algorithm are the same, the gap is the cost of credit assignment across 100 steps that look alike.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/reward_density_ablation.png" class="img-fluid figure-img"></p>
