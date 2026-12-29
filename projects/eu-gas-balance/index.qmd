@@ -3,15 +3,24 @@ title: "Gas storage forecasts: Europe and the US"
 description: "Forecasts of end-of-winter gas storage for Europe and the US from weather and LNG, with backtests from 15 December and LNG cargoes tracked through the Danish straits from AIS."
 order: 2
 categories: [commodities, energy, forecasting, Python]
+image: forecast_fan.png
 ---
 
 **Question.** Given storage in mid-December, where does gas storage end the winter in Europe and the US, and how much of that can be known in advance?
 
 **Status.** Built in December 2026. Figures below are as of 22 December 2026 (US: 18 December 2026), and I plan to refresh them in early January.
 
+{{< video ships.mp4 >}}
+
+*LNG carriers through the Danish straits in January and February 2026. A cargo is counted when a laden carrier crosses the dashed line; the strip below compares crossings with terminal unloadings.*
+
 ## Results
 
 **Europe.** EU storage held 622 TWh (54.9% full) on 22 December, after the lowest mid-December level since at least 2017, with most Qatari LNG cut off since the Strait of Hormuz closed in early March. Replaying 35 winters of weather, the median end-of-March level is 15.3%, and 80% of the weather years end between 6.3% and 22.5%. In backtests the model over-draws by about 51 TWh on average, mostly because the weather came in milder than my normals; if that carries over, the median would be about 20%.
+
+![](forecast_fan.png)
+
+**What it means for the summer.** Refilling to 80% by autumn would need about 680 to 730 TWh of injection, depending on whether March ends nearer 15% or 20%, and reaching 90% about 790 to 845 TWh, so Europe is likely to be competing hard for LNG cargoes all summer. LNG matters at the margin too: 0.5 TWh/d more or less, about 3 cargoes a week, moves end-of-March storage by about 3 points.
 
 **How good is it.** Each backtest winter uses only data dated up to 15 December, in the version published today. On the four winters with a full five-year history, the forecast's error is 52 TWh, against 85 TWh for the five-year average and 69 TWh for persistence. It beats the five-year average in all four, but persistence in only two of the four.
 
@@ -21,6 +30,6 @@ categories: [commodities, energy, forecasting, Python]
 
 ## How it was built
 
-Coding agents wrote the two US data loaders and the region refactor, working from written briefs in separate git branches. I reviewed and merged every change. The dashboard was written with a coding assistant, since I don't write HTML or JavaScript; I wrote the content, chose what it shows and checked its numbers against my model. A reviewer agent checked the agents' pull requests for lookahead and leakage, and the [agent log](https://github.com/jacksonfraser-aero/eu-gas-balance/blob/main/AGENT_LOG.md) records what went wrong and how it was caught.
+Coding agents wrote the two US data loaders and the region refactor, working from written briefs in separate git branches. I reviewed and merged every change they made. The dashboard was written with a coding assistant, since I don't write HTML or JavaScript; I wrote the content, chose what it shows and checked its numbers against my model. A reviewer agent checked the agents' pull requests (#1 to #5) for lookahead and leakage, and the [agent log](https://github.com/jacksonfraser-aero/eu-gas-balance/blob/main/AGENT_LOG.md) records what went wrong and how it was caught.
 
 [Dashboard](https://jacksonfraser-aero.github.io/eu-gas-balance/) · [Write-up](https://github.com/jacksonfraser-aero/eu-gas-balance/blob/main/NOTE.md) · [Code on GitHub](https://github.com/jacksonfraser-aero/eu-gas-balance)
