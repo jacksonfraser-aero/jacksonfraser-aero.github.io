@@ -163,9 +163,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Question.</strong> Does fitting the smile change the hedge, or only the price?</p>
+<p><strong>Question.</strong> Does fitting the smile change the hedge or only the price?</p>
 <p><strong>Method.</strong> C++ pricing engine (Black-Scholes, binomial tree, analytical Greeks) tested against put-call parity and finite-difference Greeks with Catch2 and CI. A Python layer backs out implied vols from one AAPL expiry, fits the smile, and adds a shifted lognormal mixture for the risk-neutral density.</p>
-<p><strong>Result.</strong> At daily rebalancing, the smile moves the selling price more than it moves the hedge.</p>
+<p><strong>Result.</strong> For one strike at daily rebalancing, a 1.8-point difference in hedge volatility made no measurable difference to average hedging P&amp;L. The simulated paths have constant volatility, so this says nothing about how the smile itself moves.</p>
 <p><a href="https://github.com/jacksonfraser-aero/vol-smile-pricer">Code on GitHub</a></p>
 
 

@@ -6,7 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Monte Carlo studies of bet sizing under estimated edges, market making against informed flow, and a Q-learning agent that recovers half the value of Bayesian quoting from four crude features.">
+<meta name="dcterms.date" content="2026-07-12">
+<meta name="description" content="Monte Carlo studies of bet sizing under estimated edges, market making against informed flow, and a Q-learning agent that recovers half the gap to Bayesian quoting from four crude features.">
 
 <title>Kelly Betting, Adverse Selection, and a Market Maker That Learns – Jackson Fraser</title>
 <style>
@@ -160,7 +161,7 @@ window.Quarto = {
       <h1 class="title">Kelly Betting, Adverse Selection, and a Market Maker That Learns</h1>
                   <div>
         <div class="description">
-          Monte Carlo studies of bet sizing under estimated edges, market making against informed flow, and a Q-learning agent that recovers half the value of Bayesian quoting from four crude features.
+          Monte Carlo studies of bet sizing under estimated edges, market making against informed flow, and a Q-learning agent that recovers half the gap to Bayesian quoting from four crude features.
         </div>
       </div>
                           <div class="quarto-categories">
@@ -175,6 +176,12 @@ window.Quarto = {
   <div class="quarto-title-meta">
 
       
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">July 12, 2026</p>
+      </div>
+    </div>
     
       
     </div>
@@ -224,7 +231,7 @@ window.Quarto = {
 
 <section id="abstract" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="abstract">Abstract</h2>
-<p>This project studies two connected problems in quantitative decision-making. The first is <strong>bet sizing</strong>: given a repeated favourable bet, what fraction of wealth should be staked, and how does the answer change when the bettor’s edge is estimated rather than known? The second is <strong>market making</strong>: how should a dealer quote bid and ask prices for an asset of unknown value when some counterparties are better informed, and can a model-free reinforcement-learning agent recover a good quoting policy from the order flow alone? All results are produced by Monte Carlo simulation in Python (numpy), with a fully unit-tested codebase (40 tests) and reproducible, seeded experiments. Headline findings: (i) estimation noise and bias push optimal bet sizing materially below full Kelly, quantifying the practitioner’s preference for fractional Kelly; (ii) a fixed-spread market maker’s losses to informed flow are structural, not unlucky, and a Bayesian maker that treats every fill <em>and every pass</em> as evidence remains profitable even when 60% of traders are informed; and (iii) a tabular Q-learning agent observing only four coarse features recovers roughly half of the performance gap between a never-adapting maker and the full-information Bayesian benchmark.</p>
+<p>This project studies two connected problems in quantitative decision-making. The first is <strong>bet sizing</strong>: given a repeated favourable bet, what fraction of wealth should be staked, and how does the answer change when the bettor’s edge is estimated rather than known? The second is <strong>market making</strong>: how should a dealer quote bid and ask prices for an asset of unknown value when some counterparties are better informed, and can a model-free reinforcement-learning agent recover a good quoting policy from the order flow alone? All results are produced by Monte Carlo simulation in Python (numpy), with a fully unit-tested codebase and reproducible, seeded experiments. Headline findings: (i) estimation noise and bias push optimal bet sizing materially below full Kelly, quantifying the practitioner’s preference for fractional Kelly; (ii) a fixed-spread market maker’s losses to informed flow are structural, not unlucky, and a Bayesian maker that treats every fill <em>and every pass</em> as evidence remains profitable even when 60% of traders are informed; and (iii) a tabular Q-learning agent observing only four coarse features recovers roughly half of the performance gap between a never-adapting maker and the Bayesian benchmark.</p>
 </section>
 <section id="motivation" class="level2">
 <h2 class="anchored" data-anchor-id="motivation">Motivation</h2>
@@ -532,7 +539,7 @@ Q(s,a) \leftarrow Q(s,a) + \alpha\left[r + \gamma \max_{a'} Q(s',a') - Q(s,a)\ri
 </tr>
 </tbody>
 </table>
-<p>The agent beats the naive maker everywhere and remains profitable at 60% informed flow, where the naive maker loses heavily. It does <strong>not</strong> overtake the hand-designed inventory-aware heuristic: at this scale of state space and training budget, a good inductive bias is hard to out-learn. Its out-of-distribution decay (trained at 30%, weaker at the extremes) is visible and expected.</p>
+<p>The agent beats the naive maker at 30% and 60% informed flow, roughly matches it with no informed flow (97.9 against 98.0), and remains profitable at 60%, where the naive maker loses heavily. It does <strong>not</strong> overtake the hand-designed inventory-aware heuristic: at this scale of state space and training budget, a good inductive bias is hard to out-learn. Its out-of-distribution decay (trained at 30%, weaker at the extremes) is visible and expected.</p>
 </section>
 <section id="policy-inspection" class="level3">
 <h3 class="anchored" data-anchor-id="policy-inspection">Policy inspection</h3>
@@ -555,7 +562,7 @@ Q(s,a) \leftarrow Q(s,a) + \alpha\left[r + \gamma \max_{a'} Q(s',a') - Q(s,a)\ri
 <section id="discussion-and-limitations" class="level2">
 <h2 class="anchored" data-anchor-id="discussion-and-limitations">Discussion and limitations</h2>
 <p>Three threads tie the sections together. First, <em>information asymmetry has a price and a location</em>: in the betting studies it appears as the cost of acting on estimates as if they were truths; in market making it appears as adverse selection. Second, <em>the asymmetry of losses dictates conservatism</em>: the concavity of log-growth and the one-sidedness of informed flow both mean errors are not symmetric, so optimal behaviour backs away from the frictionless optimum. Third, <em>listening is worth money</em>: the gap between the naive and Bayesian makers, and the RL agent’s ability to close half of it from crude features, are both measurements of the value of information in the order flow.</p>
-<p>Limitations, stated plainly: the game is stationary within an episode (no news, no drifting <span class="math inline">\(V\)</span>); trader arrival is one-per-round with unit size; the Bayesian maker is given the true <span class="math inline">\(\phi\)</span> and <span class="math inline">\(\sigma\)</span>, making its benchmark a ceiling rather than a fair competitor; the RL agent’s features are hand-crafted, its discretisation coarse, and it was trained at a single informed share. The betting studies assume binary independent bets; correlated simultaneous bets (portfolio Kelly) remain on the roadmap.</p>
+<p>Limitations, stated plainly: the game is stationary within an episode (no news, no drifting <span class="math inline">\(V\)</span>); trader arrival is one-per-round with unit size; the Bayesian maker is given the true <span class="math inline">\(\sigma\)</span> but assumes <span class="math inline">\(\phi = 0.3\)</span> at every informed share in the tournament, so it is a ceiling at 30% but misspecified at 0% and 60%; the RL agent’s features are hand-crafted, its discretisation coarse, and it was trained at a single informed share. The betting studies assume binary independent bets; correlated simultaneous bets (portfolio Kelly) remain on the roadmap.</p>
 </section>
 <section id="future-work" class="level2">
 <h2 class="anchored" data-anchor-id="future-work">Future work</h2>
@@ -563,7 +570,7 @@ Q(s,a) \leftarrow Q(s,a) + \alpha\left[r + \gamma \max_{a'} Q(s',a') - Q(s,a)\ri
 </section>
 <section id="reproducibility" class="level2">
 <h2 class="anchored" data-anchor-id="reproducibility">Reproducibility</h2>
-<p>All experiments are seeded scripts in <code>scripts/</code>; all figures in this document are their direct outputs. The full test suite (40 tests) runs with <code>python -m pytest</code>. Code: <code>github.com/jacksonfraser-aero/kelly-betting-simulator</code>.</p>
+<p>All experiments are seeded scripts in <code>scripts/</code>; all figures in this document are their direct outputs. The full test suite runs with <code>python -m pytest</code>. Code: <code>github.com/jacksonfraser-aero/kelly-betting-simulator</code>.</p>
 </section>
 <section id="references" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="references">References</h2>

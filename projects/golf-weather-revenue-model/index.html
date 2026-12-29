@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="OLS model of rounds played against Open-Meteo weather, with a Streamlit dashboard.">
+<meta name="description" content="OLS model of daily rounds played against Open-Meteo weather.">
 
 <title>Weather and golf demand – Jackson Fraser</title>
 <style>
@@ -146,7 +146,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    OLS model of rounds played against Open-Meteo weather, with a Streamlit dashboard.
+    OLS model of daily rounds played against Open-Meteo weather.
   </div>
 </div>
 
@@ -164,8 +164,8 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p><strong>Question.</strong> How much does weather actually move demand on a links course?</p>
-<p><strong>Method.</strong> OLS on daily rounds against real Open-Meteo weather, controlling for seasonality. The public version uses synthetic rounds data.</p>
-<p><strong>Result.</strong> Wind has no independent effect once seasonality is controlled for, which contradicts a common operating assumption.</p>
+<p><strong>Method.</strong> OLS on daily rounds against Open-Meteo weather, controlling for seasonality. The rounds data is not mine to publish, so the code is private.</p>
+<p><strong>Result.</strong> On 186 days of real data I found no detectable effect of wind once seasonality is controlled for, though one season gives limited power to detect a small effect.</p>
 
 
 

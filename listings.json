@@ -2,9 +2,9 @@
   {
     "listing": "/writing.html",
     "items": [
-      "/posts/kelly-market-making/index.html",
       "/posts/whisky-casks/index.html",
-      "/posts/prediction-markets/index.html"
+      "/posts/prediction-markets/index.html",
+      "/posts/kelly-market-making/index.html"
     ]
   },
   {
@@ -17,9 +17,9 @@
       "/projects/golf-weather-revenue-model/index.html",
       "/projects/golf-research-db/index.html",
       "/projects/f16-flight-simulator/index.html",
-      "/posts/kelly-market-making/index.html",
       "/posts/whisky-casks/index.html",
-      "/posts/prediction-markets/index.html"
+      "/posts/prediction-markets/index.html",
+      "/posts/kelly-market-making/index.html"
     ]
   },
   {
