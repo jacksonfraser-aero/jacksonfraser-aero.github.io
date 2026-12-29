@@ -9,6 +9,6 @@ categories: [market making, reinforcement learning, Monte Carlo]
 
 **Method.** Monte Carlo Kelly experiments; a dice-based market-making game with informed traders; a Bayesian quoter; a tabular Q-learning agent in a custom Gymnasium environment.
 
-**Result.** The Bayesian quoter stays profitable against 60% informed flow. The Q-learning agent recovers about half its value from four crude features.
+**Result.** The Bayesian quoter stays profitable against 60% informed flow. The Q-learning agent recovers about half the gap between a maker that never adapts and the Bayesian one, from four crude features.
 
 [Write-up](../../posts/kelly-market-making/) · [Code on GitHub](https://github.com/jacksonfraser-aero/kelly-betting-simulator)

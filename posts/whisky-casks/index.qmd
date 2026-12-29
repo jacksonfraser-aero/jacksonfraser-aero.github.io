@@ -9,7 +9,7 @@ categories: [alternative assets, desmoothing, real data]
 
 ## The pitch
 
-Whisky casks are marketed as a steady investment: high returns, low volatility and little link to the stock market. The wider whisky market has been less calm. The Knight Frank rare whisky index fell 9% in 2023, 9% in 2024, and another 10.9% in 2025, leaving it 19.3% below its summer 2022 peak. That index tracks rare bottles at auction rather than casks, so it cannot settle the question on its own. Answering it needs cask data.
+Whisky casks are marketed as a steady investment: high returns, low volatility and little link to the stock market. The wider whisky market has been less calm. The Knight Frank rare whisky index fell 9% in 2023 and another 9% in 2024. That index tracks rare bottles at auction rather than casks, so it cannot settle the question on its own. Answering it needs cask data.
 
 Cask returns are usually quoted from valuations, not from prices anyone actually paid. That matters, because valuations are smoother than reality.
 

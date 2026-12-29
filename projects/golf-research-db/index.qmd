@@ -9,4 +9,4 @@ categories: [PostgreSQL, backtesting]
 
 **Method.** Bitemporal schema with SCD Type 2 price history and LATERAL-join point-in-time reconstruction. The data is synthetic, and forecast error and recovery rates are swept rather than fitted.
 
-[Code on GitHub](https://github.com/jacksonfraser-aero/golf-research-db)
+The repository is private.

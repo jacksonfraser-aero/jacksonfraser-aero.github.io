@@ -1,7 +1,8 @@
 ---
 title: "Kelly Betting, Adverse Selection, and a Market Maker That Learns"
 categories: [python, simulation, betting]
-description: "Monte Carlo studies of bet sizing under estimated edges, market making against informed flow, and a Q-learning agent that recovers half the value of Bayesian quoting from four crude features."
+description: "Monte Carlo studies of bet sizing under estimated edges, market making against informed flow, and a Q-learning agent that recovers half the gap to Bayesian quoting from four crude features."
+date: 2026-07-12
 ---
 
 ## Abstract {.unnumbered}
@@ -14,15 +15,14 @@ dealer quote bid and ask prices for an asset of unknown value when some
 counterparties are better informed, and can a model-free reinforcement-learning
 agent recover a good quoting policy from the order flow alone? All results are
 produced by Monte Carlo simulation in Python (numpy), with a fully unit-tested
-codebase (40 tests) and reproducible, seeded experiments. Headline findings:
+codebase and reproducible, seeded experiments. Headline findings:
 (i) estimation noise and bias push optimal bet sizing materially below full
 Kelly, quantifying the practitioner's preference for fractional Kelly; (ii) a
 fixed-spread market maker's losses to informed flow are structural, not
 unlucky, and a Bayesian maker that treats every fill *and every pass* as
 evidence remains profitable even when 60% of traders are informed; and (iii) a
 tabular Q-learning agent observing only four coarse features recovers roughly
-half of the performance gap between a never-adapting maker and the
-full-information Bayesian benchmark.
+half of the performance gap between a never-adapting maker and the Bayesian benchmark.
 
 ## Motivation
 
@@ -268,8 +268,9 @@ stream), and noting the agent was trained *only* at $\phi = 0.3$:
 | 30% | 27.3 | 60.2 | 68.2 | 50.7 |
 | 60% | -46.2 | 41.0 | 48.4 | 15.3 |
 
-The agent beats the naive maker everywhere and remains profitable at 60%
-informed flow, where the naive maker loses heavily. It does **not** overtake
+The agent beats the naive maker at 30% and 60% informed flow, roughly matches
+it with no informed flow (97.9 against 98.0), and remains profitable at 60%,
+where the naive maker loses heavily. It does **not** overtake
 the hand-designed inventory-aware heuristic: at this scale of state space and
 training budget, a good inductive bias is hard to out-learn. Its
 out-of-distribution decay (trained at 30%, weaker at the extremes) is visible
@@ -323,8 +324,9 @@ order flow.
 
 Limitations, stated plainly: the game is stationary within an episode (no
 news, no drifting $V$); trader arrival is one-per-round with unit size; the
-Bayesian maker is given the true $\phi$ and $\sigma$, making its benchmark a
-ceiling rather than a fair competitor; the RL agent's features are
+Bayesian maker is given the true $\sigma$ but assumes $\phi = 0.3$ at every
+informed share in the tournament, so it is a ceiling at 30% but misspecified
+at 0% and 60%; the RL agent's features are
 hand-crafted, its discretisation coarse, and it was trained at a single
 informed share. The betting studies assume binary independent bets;
 correlated simultaneous bets (portfolio Kelly) remain on the roadmap.
@@ -340,7 +342,7 @@ extension connecting Section 1 to multi-asset allocation.
 ## Reproducibility
 
 All experiments are seeded scripts in `scripts/`; all figures in this
-document are their direct outputs. The full test suite (40 tests) runs with
+document are their direct outputs. The full test suite runs with
 `python -m pytest`. Code: `github.com/jacksonfraser-aero/kelly-betting-simulator`.
 
 ## References {.unnumbered}

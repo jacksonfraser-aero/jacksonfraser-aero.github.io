@@ -11,16 +11,16 @@ categories: [commodities, energy, forecasting, Python]
 
 ## Results
 
-**Europe.** EU storage held 622 TWh (54.9% full) on 22 December, after the lowest mid-December level since at least 2017. Replaying 35 winters of weather, the median end-of-March level is 15.3%, and 80% of the weather years end between 6.3% and 22.5%. In backtests the model over-draws by about 51 TWh on average, mostly because the weather came in milder than my normals; if that carries over, the median would be about 20%.
+**Europe.** EU storage held 622 TWh (54.9% full) on 22 December, after the lowest mid-December level since at least 2017, with most Qatari LNG cut off since the Strait of Hormuz closed in early March. Replaying 35 winters of weather, the median end-of-March level is 15.3%, and 80% of the weather years end between 6.3% and 22.5%. In backtests the model over-draws by about 51 TWh on average, mostly because the weather came in milder than my normals; if that carries over, the median would be about 20%.
 
 **How good is it.** Each backtest winter uses only data dated up to 15 December, in the version published today. On the four winters with a full five-year history, the forecast's error is 52 TWh, against 85 TWh for the five-year average and 69 TWh for persistence. It beats the five-year average in all four, but persistence in only two of the four.
 
 **United States.** A similar model on weekly EIA data puts end-of-March 2027 at a median of 1,686 Bcf, about 140 Bcf below the five-year average. On comparable winters it does not beat the five-year average, and the [README](https://github.com/jacksonfraser-aero/eu-gas-balance#united-states) explains why.
 
-**Tracking LNG cargoes.** I counted laden LNG carriers crossing into the Baltic using Danish Maritime Authority AIS data. Over two winters and the start of a third, my estimate of the energy they carried is within 12% of what terminals in Poland, Lithuania and Finland reported unloading. Of 122 cargoes, 80% match an unloading within 3 days, against 60% when each winter's crossing dates are shifted at random.
+**Tracking LNG cargoes.** I counted laden LNG carriers crossing into the Baltic using Danish Maritime Authority AIS data. Over two winters and the start of a third, my estimate of the energy they carried is within 12% of what I infer terminals in Poland, Lithuania and Finland unloaded. Of 122 cargoes, 80% match an unloading within 3 days, against 60% when each winter's crossing dates are shifted at random.
 
 ## How it was built
 
-Coding agents wrote the two US data loaders and the region refactor, working from written briefs in separate git branches. I wrote the models and the backtests, and reviewed and merged every change. A reviewer agent checks each pull request for lookahead and leakage, and the [agent log](https://github.com/jacksonfraser-aero/eu-gas-balance/blob/main/AGENT_LOG.md) records what went wrong and how it was caught.
+Coding agents wrote the two US data loaders and the region refactor, working from written briefs in separate git branches. I reviewed and merged every change. The dashboard was written with a coding assistant, since I don't write HTML or JavaScript; I wrote the content, chose what it shows and checked its numbers against my model. A reviewer agent checked the agents' pull requests for lookahead and leakage, and the [agent log](https://github.com/jacksonfraser-aero/eu-gas-balance/blob/main/AGENT_LOG.md) records what went wrong and how it was caught.
 
 [Dashboard](https://jacksonfraser-aero.github.io/eu-gas-balance/) · [Write-up](https://github.com/jacksonfraser-aero/eu-gas-balance/blob/main/NOTE.md) · [Code on GitHub](https://github.com/jacksonfraser-aero/eu-gas-balance)

@@ -5,6 +5,6 @@ order: 7
 categories: [aerospace, simulation]
 ---
 
-Six-degree-of-freedom rigid-body model with aerodynamic coefficient tables adapted from AeroBenchVVPython (GPL-3.0). Trim and open-loop response are working; closed-loop control is next.
+Six-degree-of-freedom rigid-body model with aerodynamic coefficient models adapted from AeroBenchVVPython (GPL-3.0). Trim and open-loop response are working; closed-loop control is next.
 
 [Code on GitHub](https://github.com/jacksonfraser-aero/f16-flight-simulator)

@@ -7,13 +7,13 @@ about:
       text: LinkedIn
       href: https://linkedin.com/in/jacksonjfraser
     - icon: github
-      text: Github
+      text: GitHub
       href: https://github.com/jacksonfraser-aero
 
 ---
 
-I'm an Aeronautical Engineering student at the University of Glasgow (BEng Hons, 2028), interested in quantitative finance and markets. I write here about my projects — mostly statistics, simulation, and decision-making under uncertainty.
+I'm an Aeronautical Engineering student at the University of Glasgow (BEng Hons, 2028), interested in quantitative finance and markets. I write here about my projects, mostly statistics, simulation and decision-making under uncertainty.
 
-Currently: forecasting end-of-winter gas storage in Europe and the US, and tracking LNG cargoes into the Baltic from ship data
+Currently: forecasting end-of-winter gas storage in Europe and the US, and tracking LNG cargoes into the Baltic from ship data.
 
 [GitHub](https://github.com/jacksonfraser-aero) · [LinkedIn](https://www.linkedin.com/in/jacksonjfraser)

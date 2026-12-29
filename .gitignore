@@ -5,3 +5,6 @@ _site/
 .DS_Store
 .quarto/
 *.quarto_ipynb*
+
+posts/golf-weather-model/
+_freeze/posts/golf-weather-model/

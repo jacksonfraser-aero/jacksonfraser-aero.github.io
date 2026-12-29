@@ -1,6 +1,6 @@
 ---
 title: "Two prices for the same cask"
-description: "Whisky cask valuations against 744,000 real traded prices: desmoothing, cost modelling and what the platform's Sharpe ratio is really worth."
+description: "Whisky cask valuations against real traded prices for the same 365 parcels: desmoothing, cost modelling and what the platform's Sharpe ratio is really worth."
 order: 1
 categories: [alternative assets, real data, desmoothing]
 ---
